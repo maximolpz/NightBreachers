@@ -9,20 +9,21 @@
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;overflow:hidden}
 body{background:var(--bg);color:var(--txt);font:15px/1.45 "Trebuchet MS","Segoe UI",sans-serif}
-button,input,select{font:inherit;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
 button{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer}
 button:hover:not(:disabled){border-color:var(--acc)}
 button:disabled{opacity:.5;cursor:default}
 button.on{background:var(--acc);color:#1b1d1a;border-color:var(--acc)}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-input,select{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 11px;width:100%}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 11px;width:100%}
+textarea{resize:none;display:block;max-height:140px;line-height:1.4}
 #login{height:100%;display:grid;place-items:center;padding:16px;overflow:auto}
 #login form{width:min(380px,100%);display:grid;gap:10px}
 details{display:grid;gap:8px}
 summary{cursor:pointer}
 h1{margin:0 0 4px;font-size:26px}
 .dim{color:var(--dim);font-size:13px}
-#app{display:none;height:100%;grid-template-columns:220px minmax(0,1fr) 190px;grid-template-rows:minmax(0,1fr)}
+#app{display:none;height:100%;grid-template-columns:230px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
 aside{background:var(--panel);padding:12px;overflow:auto;display:flex;flex-direction:column;gap:6px}
 aside h2{font-size:13px;color:var(--dim);margin:8px 0 2px;font-weight:600}
 .row{display:flex;gap:2px}
@@ -32,8 +33,8 @@ aside h2{font-size:13px;color:var(--dim);margin:8px 0 2px;font-weight:600}
 .ch.new::after{content:" •";color:var(--acc)}
 .x{border:0;background:none;color:var(--dim);padding:7px 8px}
 .x:hover{color:#d9674f}
-.vp{padding-left:22px;font-size:13px}
-.vp.hab{color:var(--ok)}
+.vp{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;padding:2px 0 2px 14px}
+.vp input[type=range]{flex-basis:100%;padding:0;border:0;background:none;accent-color:var(--acc)}
 #add{width:100%;margin-top:4px}
 main{display:flex;flex-direction:column;min-width:0;min-height:0}
 #bar{padding:10px 14px;border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -49,7 +50,10 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
 #msgs{flex:1;min-height:0;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
 #down{display:none;position:absolute;right:18px;bottom:12px;border-radius:999px;background:var(--acc);color:#1b1d1a;border-color:var(--acc);box-shadow:0 2px 10px #0008}
 .m{overflow-wrap:anywhere;position:relative}
-.m>small.t{color:var(--dim);margin:0 4px}
+.m small.t{color:var(--dim);margin:0 6px}
+.m.msg{display:flex;gap:6px}
+.m .body{min-width:0;flex:1}
+.cuerpo{white-space:pre-wrap}
 .m.sys{color:var(--dim);font-size:13px}
 .m a{color:var(--acc)}
 .dia{align-self:center;color:var(--dim);font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 12px;text-transform:capitalize}
@@ -65,20 +69,31 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
 .m iframe{display:block;margin-top:6px;width:min(480px,100%);aspect-ratio:16/9;border:0;border-radius:6px;background:#000}
 #reply{display:none;align-items:center;gap:8px;padding:6px 14px;border-top:1px solid var(--line);background:var(--panel);font-size:13px;color:var(--dim)}
 #reply span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#send{position:relative;display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--bg)}
+#send{position:relative;display:flex;align-items:flex-end;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--bg)}
 #bEmo{font-size:18px;padding:4px 10px}
 #emo{display:none;position:absolute;right:12px;bottom:calc(100% + 6px);z-index:10;border-radius:10px;overflow:hidden;background:var(--panel);box-shadow:0 6px 24px #000a;color:var(--dim)}
 #emo emoji-picker{width:min(340px,92vw);height:360px}
-.peer{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px}
-.peer input[type=range]{width:100%;padding:0;border:0;background:none;accent-color:var(--acc)}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
-.peer.hab .dot{background:#9be39f;box-shadow:0 0 0 3px #6fbf7366}
+.peer{display:flex;align-items:center;gap:8px;font-size:14px;padding:2px 0}
+.peer span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.peer small{color:var(--dim);margin-left:auto;white-space:nowrap}
+.av{position:relative;width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;font-size:15px;color:#fff;background-size:cover;background-position:center;margin:4px}
+.av.sm{width:24px;height:24px;font-size:12px;margin:3px}
+.av::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid transparent;pointer-events:none}
+.av.hab::after{border-color:var(--ok);animation:pulso .9s ease-in-out infinite}
+@keyframes pulso{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.2;transform:scale(1.18)}}
+@media(prefers-reduced-motion:reduce){.av.hab::after{animation:none}}
+.code{margin:4px 0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#0d1117;max-width:min(720px,100%)}
+.code .cab{display:flex;justify-content:space-between;align-items:center;padding:3px 8px;background:var(--panel2);font-size:12px;color:var(--dim)}
+.code .cab button{padding:1px 8px;font-size:12px}
+.code pre{margin:0;padding:10px;overflow:auto;max-height:360px;white-space:pre;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace}
+.code code{font:inherit}
+.code code.hljs{background:none;padding:0}
 body.drag #msgs{outline:2px dashed var(--acc);outline-offset:-8px}
 dialog{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:16px;width:min(440px,94vw)}
 dialog::backdrop{background:#000a}
 dialog label{display:grid;gap:4px;margin:10px 0}
 dialog .fila{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-@media(max-width:720px){#app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}aside{flex-direction:row;flex-wrap:wrap;align-items:center;padding:6px 10px}aside h2{display:none}#chs,#vz{display:flex;flex-wrap:wrap}.ch{width:auto}#peers{max-height:110px;flex-direction:column;flex-wrap:nowrap;align-items:stretch}#add{width:auto;margin:0}}
+@media(max-width:720px){#app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}aside{flex-direction:row;flex-wrap:wrap;align-items:center;padding:6px 10px;max-height:42vh}aside h2{display:none}#chs,#vz,#plist{display:flex;flex-wrap:wrap;gap:4px}.ch{width:auto}#add{width:auto;margin:0}.vp input[type=range]{flex-basis:auto;width:90px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -96,6 +111,7 @@ dialog .fila{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
       <input id="turnUrl" placeholder="turn:servidor:3478  (varias separadas por coma)" autocomplete="off">
       <input id="turnUser" placeholder="Usuario del TURN" autocomplete="off">
       <input id="turnCred" type="password" placeholder="Clave del TURN" autocomplete="off">
+      <input id="turnWk" placeholder="o URL de tu Worker de Cloudflare (credenciales automáticas)" autocomplete="off">
       <span class="dim">Se guarda solo en este navegador. Conviene que los dos lo carguen.</span>
     </details>
     <button class="on" type="submit">Entrar</button>
@@ -109,6 +125,8 @@ dialog .fila{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
     <button id="add">+ Crear canal</button>
     <h2>Canales de voz</h2>
     <div id="vz"></div>
+    <h2>Conectados</h2>
+    <div id="plist"></div>
     <h2>Conexión</h2>
     <span class="dim" id="status">Conectando…</span>
     <button id="reco">Reconectar</button>
@@ -135,13 +153,13 @@ dialog .fila{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
     </div>
     <div id="reply"><span id="replyTxt"></span><button id="replyX" aria-label="Cancelar respuesta">✕</button></div>
     <div id="send">
-      <input id="txt" placeholder="Escribí un mensaje, pegá una imagen o un link" autocomplete="off">
+      <textarea id="txt" rows="1" placeholder="Escribí un mensaje, pegá código, una imagen o un link (Shift+Enter = nueva línea)" autocomplete="off"></textarea>
       <button id="bEmo" type="button" aria-label="Emojis" title="Emojis">😊</button>
       <button class="on" id="bSend">Enviar</button>
       <div id="emo"></div>
     </div>
   </main>
-  <aside id="peers"><h2>Conectados</h2><div id="plist"></div></aside>
+
 </div>
 
 <dialog id="cfgd">
@@ -157,6 +175,8 @@ dialog .fila{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
     </select>
   </label>
   <label style="grid-auto-flow:column;justify-content:start;align-items:center;gap:8px"><input type="checkbox" id="chkPtt" style="width:auto"> Pulsar para hablar (botón o tecla V)</label>
+  <div class="fila"><button id="bAv">Cambiar foto de perfil</button><button id="bAvQ">Quitar foto</button></div>
+  <input type="file" id="avf" accept="image/*" hidden>
   <p class="dim" id="persist"></p>
   <div class="fila">
     <button id="bExp">Exportar historial</button>
@@ -175,13 +195,14 @@ catch { ({ joinRoom } = await import('https://cdn.jsdelivr.net/npm/trystero@0.21
 const $ = id => document.getElementById(id)
 const CHUNK = 256 * 1024, MAXSAVE = 25 * 1048576, GRANDE = 100 * 1048576
 const SALAS_VOZ = ['Voz 1', 'Voz 2']
+const MAXTXT = 20000
 const CAL = { baja: [1280, 720, 15], media: [1280, 720, 30], alta: [1920, 1080, 30], max: [1920, 1080, 60] }
 let cfg, room, canal = 'general', nick, acts = {}, db = null
 let estado = { general: { ts: 0, del: false } }, canales = ['general'], noLeidos = new Set()
 let peers = {}, salida = { voz: null, pantalla: null }, enviados = new Set(), remotos = {}
 let volumenes = {}, nuevos = 0, ruido = true, ac = null, sonido = true, avisos = false
 let vozCanal = null, muteado = false, ptt = false, pttOn = false, devMic = '', devOut = '', calidad = 'media'
-let respuesta = null, ultimoDia = '', noVistos = 0
+let respuesta = null, ultimoDia = '', noVistos = 0, miAv = '', avatares = {}
 const rx = {}, envios = {}, avisados = new Set()
 
 const nuevoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7)
@@ -189,6 +210,26 @@ const limpio = n => n.toLowerCase().trim().replace(/[^a-z0-9_-]+/g, '-').replace
 const fmt = b => b < 1048576 ? Math.max(1, Math.round(b / 1024)) + ' KB' : (b / 1048576).toFixed(1) + ' MB'
 const color = n => { let h = 0; for (const ch of String(n)) h = (h * 31 + ch.charCodeAt(0)) % 360; return 'hsl(' + h + ' 65% 68%)' }
 const idLimpio = s => String(s || '').replace(/[^\w-]/g, '').slice(0, 24)
+const hue = n => { let h = 0; for (const ch of String(n)) h = (h * 31 + ch.charCodeAt(0)) % 360; return h }
+const colorBg = n => 'hsl(' + hue(n) + ' 45% 38%)'
+
+// Foto de perfil: miniatura de 96x96 que viaja con el perfil. Se valida antes de usarla.
+const AV_RE = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/
+const avOk = v => (typeof v === 'string' && v.length < 60000 && AV_RE.test(v)) ? v : ''
+function fotoDe(nombre, id, rec) {
+  if (id === 'yo' || (rec && rec.me)) return miAv
+  if (id && peers[id] && peers[id].av) return peers[id].av
+  if (rec && rec.de && peers[rec.de] && peers[rec.de].av) return peers[rec.de].av
+  return avatares[nombre] || ''
+}
+function avatar(nombre, id, rec, cls) {
+  const d = document.createElement('div'); d.className = 'av' + (cls ? ' ' + cls : ''); d.setAttribute('aria-hidden', 'true')
+  if (id) d.dataset.k = id
+  const f = fotoDe(nombre, id, rec)
+  if (f) d.style.backgroundImage = 'url("' + f + '")'
+  else { d.textContent = String(nombre || '?').trim().charAt(0).toUpperCase() || '?'; d.style.background = colorBg(nombre) }
+  return d
+}
 
 // Seguridad: solo se muestran como imagen/video/audio los formatos comunes. Todo lo demás (SVG, HTML…) es descarga.
 const IMG = /^image\/(png|jpe?g|gif|webp)$/, VID = /^video\/(mp4|webm|ogg)$/, AUD = /^audio\/(mpeg|ogg|wav|webm|mp4|aac)$/
@@ -201,6 +242,7 @@ try {
   devMic = a.devMic || ''; devOut = a.devOut || ''; ptt = !!a.ptt; avisos = !!a.avisos
   if (CAL[a.calidad]) calidad = a.calidad
   sonido = localStorage.getItem('rancho-sonido') !== '0'
+  miAv = avOk(localStorage.getItem('rancho-avatar'))
 } catch {}
 const guardarAj = () => { try { localStorage.setItem('rancho-aj', JSON.stringify({ devMic, devOut, ptt, avisos, calidad })) } catch {} }
 
@@ -270,14 +312,25 @@ function tocar(id, autor, cambio) {
 try {
   $('nick').value = localStorage.getItem('rancho-nick') || ''; $('srv').value = localStorage.getItem('rancho-sala') || ''
   const t = JSON.parse(localStorage.getItem('rancho-turn') || 'null')
-  if (t) { $('turnUrl').value = t.u; $('turnUser').value = t.us; $('turnCred').value = t.c; $('turnbox').open = true }
+  if (t) { $('turnUrl').value = t.u; $('turnUser').value = t.us; $('turnCred').value = t.c; $('turnWk').value = t.w || ''; $('turnbox').open = !!(t.u || t.w) }
 } catch {}
 ;($('nick').value && $('srv').value ? $('pwd') : $('nick').value ? $('srv') : $('nick')).focus()
 
-function ice() {
+async function ice() {
   const s = [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }]
   const urls = $('turnUrl').value.split(/[\s,]+/).filter(x => /^turns?:/i.test(x))
   if (urls.length) s.push({ urls, username: $('turnUser').value.trim(), credential: $('turnCred').value.trim() })
+  const w = $('turnWk').value.trim()
+  if (/^https:\/\//i.test(w)) {   // Worker que entrega credenciales TURN de corta duración (ej. Cloudflare)
+    try {
+      const j = await (await fetch(w, { signal: AbortSignal.timeout(5000) })).json()
+      const l = Array.isArray(j.iceServers) ? j.iceServers : j.iceServers ? [j.iceServers] : []
+      l.forEach(x => {
+        const u = (Array.isArray(x.urls) ? x.urls : [x.urls]).filter(y => typeof y === 'string' && /^(stun|turns?):/i.test(y) && !/:53(\?|$)/.test(y))
+        if (u.length) s.push({ ...x, urls: u })
+      })
+    } catch { console.warn('No se pudieron pedir las credenciales TURN al Worker.') }
+  }
   return { iceServers: s }
 }
 $('f').onsubmit = async e => {
@@ -285,10 +338,11 @@ $('f').onsubmit = async e => {
   nick = $('nick').value.trim()
   try {
     localStorage.setItem('rancho-nick', nick); localStorage.setItem('rancho-sala', $('srv').value.trim())
-    localStorage.setItem('rancho-turn', JSON.stringify({ u: $('turnUrl').value.trim(), us: $('turnUser').value.trim(), c: $('turnCred').value }))
+    localStorage.setItem('rancho-turn', JSON.stringify({ u: $('turnUrl').value.trim(), us: $('turnUser').value.trim(), c: $('turnCred').value, w: $('turnWk').value.trim() }))
     sessionStorage.setItem('rancho-pwd', $('pwd').value)   // solo dura mientras la pestaña esté abierta
   } catch {}
-  cfg = { appId: 'rancho-p2p-' + $('srv').value.trim().toLowerCase(), password: $('pwd').value, rtcConfig: ice() }
+  cfg = { appId: 'rancho-p2p-' + $('srv').value.trim().toLowerCase(), password: $('pwd').value, rtcConfig: await ice() }
+  try { avatares = JSON.parse(localStorage.getItem('rancho-avs-' + cfg.appId) || '{}') } catch {}
   $('login').style.display = 'none'; $('app').style.display = 'grid'
   try { ac = new (window.AudioContext || window.webkitAudioContext)() } catch {}
   try { navigator.storage?.persist?.() } catch {}
@@ -353,7 +407,60 @@ function ytId(u) {
     return /^[\w-]{11}$/.test(id) ? id : null
   } catch { return null }
 }
+/* ---------- Código: detecta el lenguaje y lo resalta (highlight.js se baja solo la primera vez que hace falta) ---------- */
+const HL = 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0'
+const LANGS = ['javascript', 'typescript', 'python', 'java', 'c', 'cpp', 'csharp', 'php', 'ruby', 'go', 'rust', 'bash', 'sql', 'xml', 'css', 'json', 'yaml', 'markdown', 'kotlin', 'swift', 'lua']
+let hlP = null
+function cargarHL() {
+  if (window.hljs) return Promise.resolve(window.hljs)
+  if (!hlP) hlP = new Promise((ok, no) => {
+    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = HL + '/styles/github-dark.min.css'; document.head.append(l)
+    const sc = document.createElement('script'); sc.src = HL + '/highlight.min.js'; sc.onload = () => ok(window.hljs); sc.onerror = no; document.head.append(sc)
+  })
+  return hlP
+}
+const CODE_SIG = /[{};]\s*$|^\s{2,}\S|=>|[\w\])]\s*(===?|!==?|[-+*/]?=)\s*\S|\w\(.*\)\s*[;:{]?\s*$|<\/?[a-z][^>]*>|^\s*(#include|#!|\/\/|import\s+\S+|from\s+\S+\s+import|def\s+\w+|class\s+\w+|function\s+\w+|SELECT\s|CREATE\s)/i
+function esCodigo(t) {
+  const ls = t.split('\n').filter(l => l.trim())
+  if (ls.length < 2 || /^\s*https?:\/\/\S+\s*$/.test(t)) return false
+  return ls.filter(l => CODE_SIG.test(l)).length / ls.length >= 0.6
+}
+const EXT = { js: 'javascript', mjs: 'javascript', jsx: 'javascript', ts: 'typescript', tsx: 'typescript', py: 'python', java: 'java', c: 'c', h: 'c', cpp: 'cpp', cs: 'csharp', php: 'php', rb: 'ruby', go: 'go', rs: 'rust', sh: 'bash', bash: 'bash', sql: 'sql', html: 'xml', xml: 'xml', svg: 'xml', css: 'css', json: 'json', yml: 'yaml', yaml: 'yaml', md: 'markdown', kt: 'kotlin', swift: 'swift', lua: 'lua', ini: 'ini', toml: 'ini', txt: '', log: '' }
+const extDe = n => (String(n).split('.').pop() || '').toLowerCase()
+const esTexto = r => r.blob && r.blob.size <= 200 * 1024 && Object.keys(EXT).includes(extDe(r.nombre))
+function bloqueCodigo(codigo, lang, plano) {
+  const d = document.createElement('div'); d.className = 'code'
+  const cab = document.createElement('div'); cab.className = 'cab'
+  const et = document.createElement('span'); et.textContent = lang || 'código'
+  const cp = btn('Copiar', 'Copiar código', () => {
+    if (navigator.clipboard) navigator.clipboard.writeText(codigo).then(() => { cp.textContent = 'Copiado'; setTimeout(() => { cp.textContent = 'Copiar' }, 1200) }).catch(() => {})
+  })
+  cab.append(et, cp)
+  const pre = document.createElement('pre'), c = document.createElement('code'); c.textContent = codigo; pre.append(c); d.append(cab, pre)
+  if (plano) return d
+  cargarHL().then(h => {
+    try {
+      let r
+      if (lang && h.getLanguage(lang)) r = h.highlight(codigo, { language: lang, ignoreIllegals: true })
+      else { r = h.highlightAuto(codigo, LANGS); et.textContent = (r.language || 'texto') + ' (auto)' }
+      c.innerHTML = r.value; c.classList.add('hljs')
+    } catch {}
+  }).catch(() => {})
+  return d
+}
 function renderTexto(texto) {
+  const frag = document.createDocumentFragment(), re = /```([\w+#-]*)\n?([\s\S]*?)```/g
+  let ult = 0, m, hubo = false
+  while ((m = re.exec(texto))) {
+    hubo = true
+    if (m.index > ult) frag.append(renderLinks(texto.slice(ult, m.index)))
+    frag.append(bloqueCodigo(m[2].replace(/\n$/, ''), m[1].toLowerCase()))
+    ult = m.index + m[0].length
+  }
+  if (hubo) { if (ult < texto.length) frag.append(renderLinks(texto.slice(ult))); return frag }
+  return esCodigo(texto) ? bloqueCodigo(texto, '') : renderLinks(texto)
+}
+function renderLinks(texto) {
   const frag = document.createDocumentFragment(), embeds = []
   let ult = 0
   for (const m of texto.matchAll(URL_RE)) {
@@ -406,17 +513,19 @@ function add(cls, who, contenido, rec) {
     }
   }
   const d = document.createElement('div'); d.className = 'm ' + cls
+  let cu = d
+  if (who && rec) { d.classList.add('msg'); d.append(avatar(who, null, rec)); cu = document.createElement('div'); cu.className = 'body'; d.append(cu) }
   if (who) {
-    const b = document.createElement('b'); b.textContent = who; b.style.color = color(who); d.append(b)
-    if (rec && rec.ts) { const h = document.createElement('small'); h.className = 't'; h.textContent = new Date(rec.ts).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' }); d.append(h) }
-    else d.append(document.createTextNode(': '))
+    const b = document.createElement('b'); b.textContent = who; b.style.color = color(who); cu.append(b)
+    if (rec && rec.ts) { const h = document.createElement('small'); h.className = 't'; h.textContent = new Date(rec.ts).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' }); cu.append(h) }
+    else cu.append(document.createTextNode(': '))
   }
   if (rec) {
     d.dataset.id = rec.id || ''
-    if (rec.re) { const q = document.createElement('div'); q.className = 'cita'; q.textContent = '↩ ' + rec.re.who + ': ' + rec.re.t; d.append(q) }
+    if (rec.re) { const q = document.createElement('div'); q.className = 'cita'; q.textContent = '↩ ' + rec.re.who + ': ' + rec.re.t; cu.append(q) }
   }
-  const c = document.createElement('span'); c.className = 'cuerpo'; c.append(contenido); d.append(c)
-  if (rec && rec.ed) { const s = document.createElement('small'); s.className = 'ed dim'; s.textContent = ' (editado)'; d.append(s) }
+  const c = document.createElement('span'); c.className = 'cuerpo'; c.append(contenido); cu.append(c)
+  if (rec && rec.ed) { const s = document.createElement('small'); s.className = 'ed dim'; s.textContent = ' (editado)'; cu.append(s) }
   if (rec && rec.id) {
     const a = document.createElement('span'); a.className = 'acc'
     a.append(btn('↩', 'Responder', () => responderA(rec)))
@@ -455,6 +564,11 @@ function pintarMsg(rec) {
   } else {
     const a = document.createElement('a'); a.href = url; a.download = nombreOk(rec.nombre)
     a.textContent = nombreOk(rec.nombre) + ' (' + fmt(rec.size) + ')'; w.append(a)
+    if (esTexto(rec)) rec.blob.text().then(txt => {
+      const t = txt.slice(0, 60000), lang = EXT[extDe(rec.nombre)]
+      w.append(lang ? bloqueCodigo(t, lang) : esCodigo(t) ? bloqueCodigo(t, '') : bloqueCodigo(t, 'texto', true))
+      if (pegado) bajar()
+    }).catch(() => {})
   }
   add(cls, rec.who, w, rec)
 }
@@ -470,20 +584,17 @@ function textoEstado() {
 }
 function pintarPeers() {
   const l = $('plist'); l.innerHTML = ''
-  const fila = (txt, id) => {
-    const d = document.createElement('div'); d.className = 'peer'; d.dataset.k = id || 'yo'
-    d.innerHTML = '<span class="dot"></span>'
-    const s = document.createElement('span'); s.textContent = txt; d.append(s)
-    if (id && remotos[id] && remotos[id].voz) {
-      const r = document.createElement('input'); r.type = 'range'; r.min = 0; r.max = 1; r.step = 0.05
-      r.value = volumenes[id] ?? 1; r.title = 'Volumen de ' + txt; r.setAttribute('aria-label', 'Volumen de ' + txt)
-      r.oninput = () => { volumenes[id] = +r.value; if (remotos[id] && remotos[id].voz) remotos[id].voz.volume = volumenes[id] }
-      d.append(r)
-    }
+  const fila = (nom, id, extra) => {
+    const d = document.createElement('div'); d.className = 'peer'
+    const av = avatar(nom, id, null, 'sm')
+    if (id === 'yo') { av.title = 'Cambiar mi foto'; av.style.cursor = 'pointer'; av.onclick = () => $('avf').click() }
+    const s = document.createElement('span'); s.textContent = nom + (id === 'yo' ? ' (vos)' : ''); d.append(av, s)
+    if (extra) { const e = document.createElement('small'); e.textContent = extra; d.append(e) }
     l.append(d)
   }
-  fila(nick + ' (vos)')
-  Object.entries(peers).forEach(([id, p]) => fila((p.nick || 'alguien') + (p.canal && p.canal !== canal ? '  #' + p.canal : ''), id))
+  fila(nick, 'yo', vozCanal ? '🔊 ' + vozCanal : '#' + canal)
+  Object.entries(peers).forEach(([id, p]) => fila(p.nick || 'alguien', id, p.voz ? '🔊 ' + p.voz : p.canal ? '#' + p.canal : ''))
+  pintarVoz()
   $('status').textContent = textoEstado()
 }
 setInterval(() => {
@@ -497,17 +608,27 @@ window.addEventListener('online', () => { $('status').textContent = 'Volvió int
 
 function pintarVoz() {
   const v = $('vz'); v.innerHTML = ''
-  SALAS_VOZ.forEach(s => {
-    const b = document.createElement('button'); b.className = 'ch' + (vozCanal === s ? ' on' : ''); b.textContent = '🔊 ' + s
-    b.title = vozCanal === s ? 'Salir de ' + s : 'Entrar a ' + s
-    b.onclick = () => vozCanal === s ? salirVoz() : unirVoz(s); v.append(b)
-    const quienes = [...(vozCanal === s ? [['yo', nick + ' (vos)']] : []), ...Object.entries(peers).filter(([, p]) => p.voz === s).map(([id, p]) => [id, p.nick])]
-    quienes.forEach(([k, n]) => { const d = document.createElement('div'); d.className = 'dim vp'; d.dataset.k = k; d.textContent = '· ' + n; v.append(d) })
+  SALAS_VOZ.forEach(sala => {
+    const b = document.createElement('button'); b.className = 'ch' + (vozCanal === sala ? ' on' : ''); b.textContent = '🔊 ' + sala
+    b.title = vozCanal === sala ? 'Salir de ' + sala : 'Entrar a ' + sala
+    b.onclick = () => vozCanal === sala ? salirVoz() : unirVoz(sala); v.append(b)
+    const quienes = [...(vozCanal === sala ? [['yo', nick]] : []), ...Object.entries(peers).filter(([, p]) => p.voz === sala).map(([id, p]) => [id, p.nick])]
+    quienes.forEach(([k, n]) => {
+      const d = document.createElement('div'); d.className = 'vp'
+      const t = document.createElement('span'); t.textContent = n + (k === 'yo' ? ' (vos)' : ''); d.append(avatar(n, k, null, 'sm'), t)
+      if (k !== 'yo' && remotos[k] && remotos[k].voz) {   // control de volumen de quien habla
+        const r = document.createElement('input'); r.type = 'range'; r.min = 0; r.max = 1; r.step = 0.05
+        r.value = volumenes[k] ?? 1; r.title = 'Volumen de ' + n; r.setAttribute('aria-label', 'Volumen de ' + n)
+        r.oninput = () => { volumenes[k] = +r.value; if (remotos[k] && remotos[k].voz) remotos[k].voz.volume = volumenes[k] }
+        d.append(r)
+      }
+      v.append(d)
+    })
   })
 }
 
 /* ---------- Sala única ---------- */
-const perfil = () => ({ nick, canal, voz: vozCanal })
+const perfil = () => ({ nick, canal, voz: vozCanal, av: miAv })
 function iniciarSala() {
   room = joinRoom(cfg, 'main')
   const [sendMsg, onMsg] = room.makeAction('chat')
@@ -535,7 +656,10 @@ function iniciarSala() {
     if (!avisados.has(n) && (n === nick || Object.entries(peers).some(([k, q]) => k !== id && q.nick === n))) {
       avisados.add(n); sys('Hay más de una persona con el apodo "' + n + '".')
     }
-    peers[id] = { nick: n, canal: c, voz: SALAS_VOZ.includes(p.voz) ? p.voz : null }
+    const av = avOk(p.av)
+    peers[id] = { nick: n, canal: c, voz: SALAS_VOZ.includes(p.voz) ? p.voz : null, av }
+    if (av) avatares[n] = av; else delete avatares[n]
+    try { localStorage.setItem('rancho-avs-' + cfg.appId, JSON.stringify(avatares)) } catch {}
     if (peers[id].voz !== vozCanal) quitarRemoto(id)
     pintarPeers(); pintarVoz(); sincronizar()
   })
@@ -546,11 +670,11 @@ function iniciarSala() {
   })
   onMsg((m, id) => {
     const re = m.re && typeof m.re === 'object' ? { id: idLimpio(m.re.id), who: String(m.re.who).slice(0, 20), t: String(m.re.t).slice(0, 80) } : null
-    recibir({ k: 't', c: m.c, t: String(m.t).slice(0, 4000), id: idLimpio(m.id) || nuevoId(), re }, id)
+    recibir({ k: 't', c: m.c, t: String(m.t).slice(0, MAXTXT), id: idLimpio(m.id) || nuevoId(), re }, id)
   })
   onMod((m, id) => {
     const mid = idLimpio(m.id)
-    if (m.op === 'e') tocar(mid, id, { t: String(m.t).slice(0, 4000), ed: true }).then(ok => ok && aplicarEdicion(mid, String(m.t).slice(0, 4000)))
+    if (m.op === 'e') tocar(mid, id, { t: String(m.t).slice(0, MAXTXT), ed: true }).then(ok => ok && aplicarEdicion(mid, String(m.t).slice(0, MAXTXT)))
     if (m.op === 'd') tocar(mid, id, null).then(ok => ok && quitarMsg(mid))
   })
 
@@ -634,13 +758,16 @@ function ofertaCard(id, m) {
 /* ---------- Chat y envío de archivos ---------- */
 function mandar() {
   const t = $('txt').value.trim(); if (!t) return
+  if (t.length > MAXTXT) return sys('El mensaje es muy largo (máximo ' + MAXTXT + ' caracteres).')
   const re = respuesta
   const rec = { k: 't', c: canal, id: nuevoId(), ts: Date.now(), t, who: nick, me: true, re }
   acts.sendMsg({ c: canal, t, id: rec.id, re }); guardar(rec); pintarMsg(rec)
-  $('txt').value = ''; $('replyX').onclick()
+  $('txt').value = ''; crece(); $('replyX').onclick()
 }
 $('bSend').onclick = mandar
-$('txt').onkeydown = e => { if (e.key === 'Enter') mandar() }
+$('txt').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); mandar() } }
+const crece = () => { const t = $('txt'); t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 140) + 'px' }
+$('txt').addEventListener('input', crece)
 
 async function enviarArchivo(f) {
   if (!f) return
@@ -809,6 +936,20 @@ $('selMic').onchange = async () => { devMic = $('selMic').value; guardarAj(); if
 $('selOut').onchange = () => { devOut = $('selOut').value; guardarAj(); Object.values(remotos).forEach(r => Object.values(r).forEach(el => el.setSinkId && el.setSinkId(devOut).catch(() => {}))) }
 $('selCal').onchange = () => { calidad = $('selCal').value; guardarAj() }
 $('chkPtt').onchange = () => { ptt = $('chkPtt').checked; pttOn = false; guardarAj(); aplicarMic(); uiMedia() }
+async function subirFoto(file) {
+  if (!file) return
+  try {
+    const bmp = await createImageBitmap(file), c = document.createElement('canvas'), lado = Math.min(bmp.width, bmp.height)
+    c.width = c.height = 96
+    c.getContext('2d').drawImage(bmp, (bmp.width - lado) / 2, (bmp.height - lado) / 2, lado, lado, 0, 0, 96, 96)
+    miAv = avOk(c.toDataURL('image/jpeg', 0.8))
+    try { localStorage.setItem('rancho-avatar', miAv) } catch {}
+    acts.sendPerfil(perfil()); pintarPeers()
+  } catch { sys('No se pudo usar esa imagen.') }
+}
+$('avf').onchange = e => { subirFoto(e.target.files[0]); e.target.value = '' }
+$('bAv').onclick = () => $('avf').click()
+$('bAvQ').onclick = () => { miAv = ''; try { localStorage.removeItem('rancho-avatar') } catch {} acts.sendPerfil(perfil()); pintarPeers() }
 $('bExp').onclick = async () => {
   if (!db) return
   const todo = await new Promise(r => { const q = db.transaction('m').objectStore('m').getAll(); q.onsuccess = () => r(q.result); q.onerror = () => r([]) })
@@ -843,7 +984,7 @@ $('bEmo').onclick = async () => {
       try { picker.i18n = (await import(EMO + '/i18n/es.js')).default } catch {} }
     picker.addEventListener('emoji-click', ev => {
       const i = $('txt'), a = i.selectionStart ?? i.value.length, b = i.selectionEnd ?? a
-      i.setRangeText(ev.detail.unicode, a, b, 'end'); i.focus()
+      i.setRangeText(ev.detail.unicode, a, b, 'end'); i.focus(); crece()
     })
     box.textContent = ''; box.append(picker)
   } catch { box.textContent = 'No se pudo cargar el selector de emojis. Revisá tu conexión.' }
