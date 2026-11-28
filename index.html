@@ -56,14 +56,14 @@ aside{grid-column:1;grid-row:1;background:var(--panel);border-right:1px solid va
 /* Panel inferior derecho (Barra de mensaje unificada + botón +) */
 #bottom{grid-column:2;grid-row:2;background:var(--bg);padding:0 16px 14px;display:flex;flex-direction:column;justify-content:center;min-width:0}
 #send{position:relative;display:flex;align-items:center;width:100%}
-.input-box{display:flex;align-items:center;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:0 12px;width:100%;max-width:1360px}
+.input-box{display:flex;align-items:center;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:0 12px;width:100%}
 .input-box:focus-within{border-color:var(--acc)}
 #bFile{color:var(--dim);width:32px;height:32px;border-radius:50%}
 #bFile:hover{background:#383d36;color:var(--txt)}
-#txt{flex:1;width:100%;max-width:1277px;height:56px;min-height:56px;padding:17px 0px;font-size:16px;line-height:22px;background:transparent;border:0;border-radius:0;outline:none;box-shadow:none}
+#txt{flex:1;width:100%;height:56px;min-height:56px;padding:17px 0px;font-size:16px;line-height:22px;background:transparent;border:0;border-radius:0;outline:none;box-shadow:none}
 #txt:focus-visible{outline:none}
-#bEmo{background:transparent;border:0;font-size:19px;padding:4px 6px;border-radius:6px;flex:none}
-#bEmo:hover{background:#383d36}
+#bEmo{display:grid;place-items:center;width:34px;height:34px;background:transparent;border:0;color:var(--dim);padding:0;border-radius:8px;flex:none}
+#bEmo:hover{background:#383d36;color:var(--acc)}
 #bSend{padding:6px 14px;font-size:14px;font-weight:600;flex:none}
 
 .chk{display:flex;align-items:center;gap:8px;margin:10px 0}
@@ -118,8 +118,13 @@ main{grid-column:2;grid-row:1;display:flex;flex-direction:column;min-width:0;min
 #cmds button:hover{background:var(--panel2)}
 #cmds b{color:var(--acc);min-width:34px}
 .m iframe.sp{aspect-ratio:auto;height:152px;background:none;border-radius:12px}
-#emo{display:none;position:absolute;right:0;bottom:calc(100% + 6px);z-index:10;border-radius:10px;overflow:hidden;background:var(--panel);box-shadow:0 6px 24px #000a;color:var(--dim)}
-#emo emoji-picker{width:min(340px,92vw);height:360px}
+#emo{display:none;position:absolute;right:78px;bottom:calc(100% + 8px);z-index:20;width:min(330px,92vw);background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 28px #000b;overflow:hidden}
+.emo-tabs{display:flex;border-bottom:1px solid var(--line);background:var(--panel2);padding:4px;gap:2px}
+.emo-tabs button{flex:1;border:0;background:transparent;padding:5px;border-radius:6px;font-size:16px;opacity:.7}
+.emo-tabs button:hover,.emo-tabs button.on{background:#383d36;opacity:1}
+.emo-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;padding:8px;max-height:230px;overflow-y:auto}
+.emo-grid button{border:0;background:transparent;padding:4px;font-size:21px;line-height:1.2;border-radius:6px}
+.emo-grid button:hover{background:#383d36;transform:scale(1.12)}
 .peer{display:flex;align-items:center;gap:8px;font-size:14px;padding:2px 0}
 .peer span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .peer small{color:var(--dim);margin-left:auto;white-space:nowrap}
@@ -211,7 +216,11 @@ dialog .fila{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
         <button id="bFile" type="button" class="ico"></button>
         <input type="file" id="file" hidden>
         <textarea id="txt" rows="1" placeholder="Enviar mensaje..." aria-label="Mensaje" autocomplete="off"></textarea>
-        <button id="bEmo" type="button" aria-label="Emojis" title="Emojis">😊</button>
+        <button id="bEmo" type="button" aria-label="Emojis" title="Emojis">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>
+          </svg>
+        </button>
         <button class="on" id="bSend">Enviar</button>
       </div>
       <div id="emo"></div>
@@ -1044,31 +1053,44 @@ $('bLimpiaT').onclick = () => {
   $('msgs').innerHTML = ''; ultimoDia = ''
 }
 
-/* ---------- Emojis ---------- */
-let picker = null
-const EMO = 'https://cdn.jsdelivr.net/npm/emoji-picker-element@1.21.3'
-const EMO_ES = 'https://cdn.jsdelivr.net/npm/emoji-picker-element-data@^1/es/emojibase/data.json'
-$('bEmo').onclick = async () => {
+/* ---------- Emojis (nativo instantáneo, sin descargas) ---------- */
+const EMO_CATS = [
+  ['😀', ['😀','😃','😄','😁','😆','😅','🤣','😂','🙂','🙃','😉','😊','😇','🥰','😍','🤩','😘','😗','😚','😋','😛','😜','🤪','😝','🤑','🤗','🤭','🤫','🤔','🤐','🤨','😐','😑','😶','😏','😒','🙄','😬','🤥','😌','😔','😪','🤤','😴','😷','🤒','🤕','🤢','🤮','🤧','🥵','🥶','🥴','😵','🤯','🤠','🥳','😎','🤓','🧐','😕','😟','🙁','😮','😯','😲','😳','🥺','😦','😧','😨','😰','😥','😢','😭','😱','😖','😣','😞','😓','😩','😫','🥱','😤','😡','😠','🤬','😈','👿','💀','💩','🤡','👻','👽','🤖']],
+  ['👍', ['👋','🤚','🖐️','✋','🖖','👌','🤌','🤏','✌️','🤞','🤟','🤘','🤙','👈','👉','👆','👇','☝️','👍','👎','✊','👊','🤛','🤜','👏','🙌','👐','🤲','🤝','🙏','💪','🧠','👀','👁️','🫦','💋']],
+  ['❤️', ['❤️','🧡','💛','💚','💙','💜','🖤','🤍','🤎','💔','❤️‍🔥','❣️','💕','💞','💓','💗','💖','💘','💝','🔥','✨','⭐','🌟','💫','💥','💯','💢','💦','💨','💤']],
+  ['🎮', ['🎮','🕹️','🎲','🎯','🏆','🥇','🥈','🥉','⚽','🏀','🏈','⚾','🎾','🏐','🎱','🎸','🎧','🎤','🎬','📸','💻','🖥️','⌨️','🖱️','📱','🔋','💡','💰','💎','🚀','🛸','🍺','🍻','🍷','🥃','🍕','🍔','🍟','🌮','🥩','☕','🧉']],
+  ['✅', ['✅','❌','⚠️','🚫','❓','❗','‼️','⁉️','♻️','✔️','➕','➖','➗','✖️','♾️','💲','🔔','🔕','📢','🔒','🔓','🔑','📌','📍','🔗','📎','🗑️','📁','📅','⏰','⏳']]
+]
+let emoArmado = false, emoCat = 0
+function pintarEmojis(idx) {
+  emoCat = idx
+  const box = $('emo')
+  box.querySelectorAll('.emo-tabs button').forEach((b, i) => b.classList.toggle('on', i === idx))
+  const g = box.querySelector('.emo-grid'); g.innerHTML = ''
+  EMO_CATS[idx][1].forEach(u => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = u
+    b.onclick = () => {
+      const i = $('txt'), a = i.selectionStart ?? i.value.length, c = i.selectionEnd ?? a
+      i.setRangeText(u, a, c, 'end'); i.focus(); crece()
+    }
+    g.append(b)
+  })
+}
+$('bEmo').onclick = () => {
   const box = $('emo')
   if (box.style.display === 'block') { box.style.display = 'none'; return }
-  box.style.display = 'block'
-  if (picker) return
-  box.textContent = 'Cargando emojis…'
-  try {
-    await import(EMO + '/+esm')
-    picker = document.createElement('emoji-picker'); picker.className = 'dark'
-    let es = false
-    try { es = (await fetch(EMO_ES, { method: 'HEAD' })).ok } catch {}
-    if (es) { picker.setAttribute('locale', 'es'); picker.setAttribute('data-source', EMO_ES)
-      try { picker.i18n = (await import(EMO + '/i18n/es.js')).default } catch {} }
-    picker.addEventListener('emoji-click', ev => {
-      const i = $('txt'), a = i.selectionStart ?? i.value.length, b = i.selectionEnd ?? a
-      i.setRangeText(ev.detail.unicode, a, b, 'end'); i.focus(); crece()
+  if (!emoArmado) {
+    const tabs = document.createElement('div'); tabs.className = 'emo-tabs'
+    EMO_CATS.forEach(([ic], i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = ic
+      b.onclick = () => pintarEmojis(i); tabs.append(b)
     })
-    box.textContent = ''; box.append(picker)
-  } catch { box.textContent = 'No se pudo cargar el selector de emojis. Revisá tu conexión.' }
+    const grid = document.createElement('div'); grid.className = 'emo-grid'
+    box.append(tabs, grid); emoArmado = true; pintarEmojis(0)
+  }
+  box.style.display = 'block'
 }
-document.addEventListener('click', e => { if (!$('emo').contains(e.target) && e.target !== $('bEmo')) $('emo').style.display = 'none' })
+document.addEventListener('click', e => { if (!$('emo').contains(e.target) && !$('bEmo').contains(e.target)) $('emo').style.display = 'none' })
 document.addEventListener('keydown', e => { if (e.key === 'Escape') $('emo').style.display = 'none' })
 
 /* ---------- Búsquedas ---------- */
