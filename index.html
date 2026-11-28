@@ -23,33 +23,48 @@ button:disabled{opacity:.5;cursor:default}
 button.on{background:var(--acc);color:#1b1d1a;border-color:var(--acc)}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 11px;width:100%}
-textarea{resize:none;display:block;max-height:140px;line-height:1.4;overflow-y:hidden}
+textarea{resize:none;display:block;max-height:140px;overflow-y:hidden}
 #login{height:100%;display:grid;place-items:center;padding:16px;overflow:auto}
 #login form{width:min(380px,100%);display:grid;gap:10px}
 details{display:grid;gap:8px}
 summary{cursor:pointer}
 h1{margin:0 0 4px;font-size:26px}
 .dim{color:var(--dim);font-size:13px}
+
+/* Grilla principal con corte vertical limpio */
 #app{display:none;height:100%;grid-template-columns:clamp(300px,25vw,354px) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
 [hidden]{display:none!important}
-aside{grid-column:1;grid-row:1;background:var(--panel);display:flex;flex-direction:column;min-height:0;overflow:hidden}
+aside{grid-column:1;grid-row:1;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;overflow:hidden}
 #sidescroll{flex:1;min-height:0;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:6px}
-.ico{display:grid;place-items:center;width:38px;height:38px;padding:0;border-radius:8px;background:var(--panel2);color:var(--txt);flex:none}
-.ico:hover:not(:disabled){background:#383d36}
-.ico.red{color:#ff7a66}
+.ico{display:grid;place-items:center;width:34px;height:34px;padding:0;border-radius:8px;background:transparent;border:1px solid transparent;color:var(--dim);flex:none}
+.ico:hover:not(:disabled){background:#383d36;color:var(--txt);border-color:transparent}
+.ico.red{color:#ff7a66;background:#3a2222}
 .ico.on{background:var(--acc);color:#1b1d1a}
-#panel{grid-column:1;grid-row:2;background:#1a1c19;border-top:1px solid var(--line);padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0}
-#bottom{grid-column:2;grid-row:2;background:#1a1c19;border-top:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;min-width:0}
+
+/* Panel inferior izquierdo (Usuario + 3 botones en fila como Discord) */
+#panel{grid-column:1;grid-row:2;background:#1a1c19;border-top:1px solid var(--line);border-right:1px solid var(--line);padding:10px;display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0}
 #vbox{border-bottom:1px solid var(--line);padding-bottom:8px;display:flex;flex-direction:column;gap:8px}
 .vinfo{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .vinfo b{color:var(--ok);font-size:14px}
 .fila-ico{display:flex;gap:6px}
-#me{display:flex;flex-direction:column;gap:8px}
-#mehead{display:flex;align-items:center;gap:10px;min-height:56px}
-#meico{display:flex;gap:8px}
-#meico .ico{flex:1;width:auto;height:36px}
-#meav .av{width:32px;height:32px;font-size:15px;margin:4px;cursor:pointer}
-.meinfo{flex:1;min-width:0;font-size:16px;line-height:18px;font-weight:600;overflow-wrap:anywhere}
+#me{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 8px;min-height:56px}
+#mehead{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+#meav .av{width:42px;height:42px;font-size:18px;margin:0;cursor:pointer}
+.meinfo{flex:1;min-width:0;font-size:15px;line-height:1.2;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#meico{display:flex;align-items:center;gap:2px;flex:none}
+
+/* Panel inferior derecho (Barra de mensaje unificada + botón +) */
+#bottom{grid-column:2;grid-row:2;background:var(--bg);padding:0 16px 14px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+#send{position:relative;display:flex;align-items:center;width:100%}
+.input-box{display:flex;align-items:center;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:0 12px;width:100%;max-width:1360px}
+.input-box:focus-within{border-color:var(--acc)}
+#bFile{color:var(--dim);width:32px;height:32px;border-radius:50%}
+#bFile:hover{background:#383d36;color:var(--txt)}
+#txt{flex:1;width:100%;max-width:1277px;height:56px;min-height:56px;padding:17px 0px;font-size:16px;line-height:22px;background:transparent;border:0;border-radius:0;outline:none;box-shadow:none}
+#txt:focus-visible{outline:none}
+#bEmo{background:transparent;border:0;font-size:19px;padding:4px 6px;border-radius:6px;flex:none}
+#bEmo:hover{background:#383d36}
+#bSend{padding:6px 14px;font-size:14px;font-weight:600;flex:none}
 
 .chk{display:flex;align-items:center;gap:8px;margin:10px 0}
 .chk input{width:auto}
@@ -94,24 +109,22 @@ main{grid-column:2;grid-row:1;display:flex;flex-direction:column;min-width:0;min
 .adj img{cursor:zoom-in}
 .oferta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:2px solid var(--acc);border-radius:10px;padding:8px 10px;color:var(--txt);font-size:14px}
 .m iframe{display:block;margin-top:6px;width:min(480px,100%);aspect-ratio:16/9;border:0;border-radius:6px;background:#000}
-#reply{display:none;align-items:center;gap:8px;padding:6px 14px;border-top:1px solid var(--line);background:var(--panel);font-size:13px;color:var(--dim)}
+#reply{display:none;align-items:center;gap:8px;padding:6px 12px;margin-bottom:6px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-size:13px;color:var(--dim)}
 #reply span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#send{position:relative;display:flex;align-items:flex-end;gap:8px;padding:12px}
-#bEmo{font-size:18px;padding:4px 10px}
-#busq{display:none;align-items:center;gap:8px;padding:6px 14px;border-top:1px solid var(--line);background:var(--panel);font-size:13px;color:var(--dim)}
+#busq{display:none;align-items:center;gap:8px;padding:6px 12px;margin-bottom:6px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-size:13px;color:var(--dim)}
 #busq span{flex:1;min-width:0}
-#cmds{display:none;position:absolute;left:12px;bottom:calc(100% + 6px);z-index:10;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px;box-shadow:0 6px 24px #000a}
+#cmds{display:none;position:absolute;left:0;bottom:calc(100% + 6px);z-index:10;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px;box-shadow:0 6px 24px #000a}
 #cmds button{display:flex;gap:10px;width:100%;border:0;background:none;text-align:left;padding:6px 10px}
 #cmds button:hover{background:var(--panel2)}
 #cmds b{color:var(--acc);min-width:34px}
 .m iframe.sp{aspect-ratio:auto;height:152px;background:none;border-radius:12px}
-#emo{display:none;position:absolute;right:12px;bottom:calc(100% + 6px);z-index:10;border-radius:10px;overflow:hidden;background:var(--panel);box-shadow:0 6px 24px #000a;color:var(--dim)}
+#emo{display:none;position:absolute;right:0;bottom:calc(100% + 6px);z-index:10;border-radius:10px;overflow:hidden;background:var(--panel);box-shadow:0 6px 24px #000a;color:var(--dim)}
 #emo emoji-picker{width:min(340px,92vw);height:360px}
 .peer{display:flex;align-items:center;gap:8px;font-size:14px;padding:2px 0}
 .peer span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .peer small{color:var(--dim);margin-left:auto;white-space:nowrap}
-.av{position:relative;width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;font-size:15px;color:#fff;background-size:cover;background-position:center;margin:4px}
-.av.sm{width:24px;height:24px;font-size:12px;margin:3px}
+.av{position:relative;width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;font-size:15px;color:#fff;background-size:cover;background-position:center;margin:4px}
+.av.sm{width:26px;height:26px;font-size:12px;margin:3px}
 .av::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid transparent;pointer-events:none}
 .av.hab::after{border-color:var(--ok);animation:pulso .9s ease-in-out infinite}
 @keyframes pulso{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.2;transform:scale(1.18)}}
@@ -127,7 +140,7 @@ dialog{background:var(--panel);color:var(--txt);border:1px solid var(--line);bor
 dialog::backdrop{background:#000a}
 dialog label{display:grid;gap:4px;margin:10px 0}
 dialog .fila{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-@media(max-width:720px){#app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto}aside,main,#panel,#bottom{grid-column:1}aside{grid-row:1;max-height:34vh}#panel{grid-row:2}main{grid-row:3}#bottom{grid-row:4}#mehead{min-height:44px}#sidescroll{flex-direction:row;flex-wrap:wrap;align-items:center;padding:6px 10px}aside h2{display:none}#chs,#vz,#plist{display:flex;flex-wrap:wrap;gap:4px}.ch{width:auto}#add{width:auto;margin:0}.vp input[type=range]{flex-basis:auto;width:90px}}
+@media(max-width:720px){#app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto}aside,main,#panel,#bottom{grid-column:1;border-right:0}aside{grid-row:1;max-height:34vh}#panel{grid-row:2}main{grid-row:3}#bottom{grid-row:4;padding:8px}#sidescroll{flex-direction:row;flex-wrap:wrap;align-items:center;padding:6px 10px}aside h2{display:none}#chs,#vz,#plist{display:flex;flex-wrap:wrap;gap:4px}.ch{width:auto}#add{width:auto;margin:0}.vp input[type=range]{flex-basis:auto;width:90px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -179,7 +192,10 @@ dialog .fila{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
       <div class="fila-ico"><button id="bScr" class="ico"></button><button id="bPtt" class="ico" hidden></button></div>
     </div>
     <div id="me">
-      <div id="mehead"><div id="meav"></div><div class="meinfo" id="menom"></div></div>
+      <div id="mehead">
+        <div id="meav"></div>
+        <div class="meinfo" id="menom"></div>
+      </div>
       <div id="meico">
         <button id="bMute" class="ico" disabled></button>
         <button id="ajus" class="ico"></button>
@@ -191,16 +207,17 @@ dialog .fila{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
     <div id="reply"><span id="replyTxt"></span><button id="replyX" aria-label="Cancelar respuesta">✕</button></div>
     <div id="busq"><span id="busqTxt"></span><button id="bPegar" type="button">Pegar y enviar enlace</button><button id="busqX" type="button" aria-label="Cerrar">✕</button></div>
     <div id="send">
-      <button id="bFile" type="button" class="ico"></button>
-      <input type="file" id="file" hidden>
-      <textarea id="txt" rows="1" aria-label="Mensaje" autocomplete="off"></textarea>
-      <button id="bEmo" type="button" aria-label="Emojis" title="Emojis">😊</button>
-      <button class="on" id="bSend">Enviar</button>
+      <div class="input-box">
+        <button id="bFile" type="button" class="ico"></button>
+        <input type="file" id="file" hidden>
+        <textarea id="txt" rows="1" placeholder="Enviar mensaje..." aria-label="Mensaje" autocomplete="off"></textarea>
+        <button id="bEmo" type="button" aria-label="Emojis" title="Emojis">😊</button>
+        <button class="on" id="bSend">Enviar</button>
+      </div>
       <div id="emo"></div>
       <div id="cmds"></div>
     </div>
   </div>
-
 </div>
 
 <dialog id="cfgd">
@@ -257,7 +274,6 @@ const idLimpio = s => String(s || '').replace(/[^\w-]/g, '').slice(0, 24)
 const hue = n => { let h = 0; for (const ch of String(n)) h = (h * 31 + ch.charCodeAt(0)) % 360; return h }
 const colorBg = n => 'hsl(' + hue(n) + ' 45% 38%)'
 
-// Foto de perfil: miniatura de 96x96 que viaja con el perfil. Se valida antes de usarla.
 const AV_RE = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/
 const avOk = v => (typeof v === 'string' && v.length < 60000 && AV_RE.test(v)) ? v : ''
 function fotoDe(nombre, id, rec) {
@@ -275,7 +291,6 @@ function avatar(nombre, id, rec, cls) {
   return d
 }
 
-// Seguridad: solo se muestran como imagen/video/audio los formatos comunes. Todo lo demás (SVG, HTML…) es descarga.
 const IMG = /^image\/(png|jpe?g|gif|webp)$/, VID = /^video\/(mp4|webm|ogg)$/, AUD = /^audio\/(mpeg|ogg|wav|webm|mp4|aac)$/
 const mimeOk = m => { m = String(m || '').toLowerCase(); return IMG.test(m) || VID.test(m) || AUD.test(m) ? m : 'application/octet-stream' }
 const nombreOk = n => String(n || 'archivo').replace(/[\\/:*?"<>|]+/g, '_').slice(0, 120)
@@ -354,7 +369,6 @@ function borrarHist(c) {
   try { const q = db.transaction('m', 'readwrite').objectStore('m').index('c').openCursor(IDBKeyRange.only(c))
     q.onsuccess = () => { const k = q.result; if (k) { k.delete(); k.continue() } } } catch {}
 }
-// Edita o borra un mensaje; solo si lo pide su autor ('me' = vos, o el id del amigo que lo envió)
 function tocar(id, autor, cambio) {
   return new Promise(r => { if (!db || !id) return r(false)
     try {
@@ -383,7 +397,7 @@ async function ice() {
   const urls = $('turnUrl').value.split(/[\s,]+/).filter(x => /^turns?:/i.test(x))
   if (urls.length) s.push({ urls, username: $('turnUser').value.trim(), credential: $('turnCred').value.trim() })
   const w = $('turnWk').value.trim()
-  if (/^https:\/\//i.test(w)) {   // Worker que entrega credenciales TURN de corta duración (ej. Cloudflare)
+  if (/^https:\/\//i.test(w)) {
     try {
       const j = await (await fetch(w, { signal: AbortSignal.timeout(5000) })).json()
       const l = Array.isArray(j.iceServers) ? j.iceServers : j.iceServers ? [j.iceServers] : []
@@ -401,7 +415,7 @@ $('f').onsubmit = async e => {
   try {
     localStorage.setItem('rancho-nick', nick); localStorage.setItem('rancho-sala', $('srv').value.trim())
     localStorage.setItem('rancho-turn', JSON.stringify({ u: $('turnUrl').value.trim(), us: $('turnUser').value.trim(), c: $('turnCred').value, w: $('turnWk').value.trim() }))
-    sessionStorage.setItem('rancho-pwd', $('pwd').value)   // solo dura mientras la pestaña esté abierta
+    sessionStorage.setItem('rancho-pwd', $('pwd').value)
   } catch {}
   cfg = { appId: 'rancho-p2p-' + $('srv').value.trim().toLowerCase(), password: $('pwd').value, rtcConfig: await ice() }
   try { avatares = JSON.parse(localStorage.getItem('rancho-avs-' + cfg.appId) || '{}') } catch {}
@@ -416,7 +430,7 @@ $('f').onsubmit = async e => {
 
 $('salir').onclick = () => { try { sessionStorage.removeItem('rancho-pwd') } catch {} location.reload() }
 
-/* ---------- Canales de texto: etiquetas dentro de una sola sala; gana el cambio más nuevo ---------- */
+/* ---------- Canales de texto ---------- */
 function recalcular() { canales = Object.keys(estado).filter(c => !estado[c].del) }
 function guardarCanales() { try { localStorage.setItem('canales2-' + cfg.appId, JSON.stringify(estado)) } catch {} }
 function cambiar(c, del) {
@@ -469,7 +483,6 @@ function ytId(u) {
     return /^[\w-]{11}$/.test(id) ? id : null
   } catch { return null }
 }
-/* ---------- Código: detecta el lenguaje y lo resalta (highlight.js se baja solo la primera vez que hace falta) ---------- */
 const HL = 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0'
 const LANGS = ['javascript', 'typescript', 'python', 'java', 'c', 'cpp', 'csharp', 'php', 'ruby', 'go', 'rust', 'bash', 'sql', 'xml', 'css', 'json', 'yaml', 'markdown', 'kotlin', 'swift', 'lua']
 let hlP = null
@@ -676,7 +689,7 @@ function pintarVoz() {
     quienes.forEach(([k, n]) => {
       const d = document.createElement('div'); d.className = 'vp'
       const t = document.createElement('span'); t.textContent = n + (k === 'yo' ? ' (vos)' : ''); d.append(avatar(n, k, null, 'sm'), t)
-      if (k !== 'yo' && remotos[k] && remotos[k].voz) {   // control de volumen de quien habla
+      if (k !== 'yo' && remotos[k] && remotos[k].voz) {
         const r = document.createElement('input'); r.type = 'range'; r.min = 0; r.max = 1; r.step = 0.05
         r.value = volumenes[k] ?? 1; r.title = 'Volumen de ' + n; r.setAttribute('aria-label', 'Volumen de ' + n)
         r.oninput = () => { volumenes[k] = +r.value; if (remotos[k] && remotos[k].voz) remotos[k].voz.volume = volumenes[k] }
@@ -738,7 +751,6 @@ function iniciarSala() {
     if (m.op === 'd') tocar(mid, id, null).then(ok => ok && quitarMsg(mid))
   })
 
-  // Archivos: los chicos llegan solos; los de más de 100 MB piden aceptación y se guardan directo al disco (Chrome/Edge)
   onFile(async (buf, id, meta) => {
     const k = id + meta.fid
     let r = rx[k]
@@ -784,7 +796,7 @@ async function entrar(c) {
   if (canal === c) { h.forEach(pintarMsg); bajar() }
 }
 
-/* ---------- Transferencias (progreso y cancelar) ---------- */
+/* ---------- Transferencias ---------- */
 function xfer(titulo, cancelar) {
   const d = document.createElement('div'); d.className = 'xf'
   const s = document.createElement('span'), b = document.createElement('div'), i = document.createElement('i'), x = document.createElement('button')
@@ -829,9 +841,10 @@ function mandar() {
 $('bSend').onclick = mandar
 $('txt').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); mandar() } }
 const crece = () => {
-  const t = $('txt'); t.style.height = 'auto'
-  const h = t.scrollHeight + (t.offsetHeight - t.clientHeight)   // suma el borde, si no aparece una barra de más
-  t.style.height = Math.min(h, 140) + 'px'; t.style.overflowY = h > 140 ? 'auto' : 'hidden'
+  const t = $('txt'); t.style.height = '56px'
+  const h = t.scrollHeight
+  t.style.height = Math.min(Math.max(h, 56), 140) + 'px'
+  t.style.overflowY = h > 140 ? 'auto' : 'hidden'
 }
 $('txt').addEventListener('input', crece)
 
@@ -869,7 +882,7 @@ document.addEventListener('dragover', e => { e.preventDefault(); document.body.c
 document.addEventListener('dragleave', e => { if (!e.relatedTarget) document.body.classList.remove('drag') })
 document.addEventListener('drop', e => { e.preventDefault(); document.body.classList.remove('drag'); [...e.dataTransfer.files].forEach(enviarArchivo) })
 
-/* ---------- Voz y pantalla (por canal de voz) ---------- */
+/* ---------- Voz y pantalla ---------- */
 const restricciones = () => ({ echoCancellation: true, noiseSuppression: ruido, autoGainControl: true })
 const vig = {}
 function vigilar(key, stream) {
@@ -1031,7 +1044,7 @@ $('bLimpiaT').onclick = () => {
   $('msgs').innerHTML = ''; ultimoDia = ''
 }
 
-/* ---------- Emojis (selector completo, se carga al abrirlo) ---------- */
+/* ---------- Emojis ---------- */
 let picker = null
 const EMO = 'https://cdn.jsdelivr.net/npm/emoji-picker-element@1.21.3'
 const EMO_ES = 'https://cdn.jsdelivr.net/npm/emoji-picker-element-data@^1/es/emojibase/data.json'
@@ -1058,7 +1071,7 @@ $('bEmo').onclick = async () => {
 document.addEventListener('click', e => { if (!$('emo').contains(e.target) && e.target !== $('bEmo')) $('emo').style.display = 'none' })
 document.addEventListener('keydown', e => { if (e.key === 'Escape') $('emo').style.display = 'none' })
 
-/* ---------- Búsquedas: /yt, /g y /sp abren una ventana flotante con la búsqueda real ---------- */
+/* ---------- Búsquedas ---------- */
 const BUSC = {
   yt: ['YouTube', q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q)],
   g: ['Google', q => 'https://www.google.com/search?q=' + encodeURIComponent(q)],
@@ -1120,7 +1133,7 @@ setIco($('bPtt'), 'radio', 'Mantené para hablar')
 $('bColgar').onclick = () => salirVoz()
 uiMedia()
 
-/* ---------- Si recargaste con el botón de recargar, entra solo ---------- */
+/* ---------- Auto-login en recarga ---------- */
 try { const p = sessionStorage.getItem('rancho-pwd')
   if (p && $('nick').value && $('srv').value) { $('pwd').value = p; $('f').requestSubmit() } } catch {}
 </script>
