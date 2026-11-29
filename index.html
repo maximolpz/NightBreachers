@@ -9,7 +9,6 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Night Breachers">
 <link rel="apple-touch-icon" href="./favicon.png">
-<link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./favicon.png">
 <title>Night Breachers</title>
 <style>
@@ -40,6 +39,7 @@ textarea{resize:none;display:block;max-height:140px;overflow-y:hidden}
 .campo{display:grid;gap:6px}
 .campo label{font-size:13px;color:var(--dim);font-weight:600}
 .campo input{font-size:16px;padding:12px 13px}
+#invCode{text-transform:uppercase;letter-spacing:.08em;font-weight:700}
 .clave{display:flex;gap:6px}
 .clave input{flex:1;min-width:0}
 .clave .ico{width:46px;height:46px}
@@ -50,11 +50,9 @@ textarea{resize:none;display:block;max-height:140px;overflow-y:hidden}
 .err:empty{display:none}
 .mal{color:var(--acc)}
 .bien{color:var(--ok)}
-.grande{padding:13px;font-size:16px;font-weight:700;border-radius:10px}
+.grande{padding:13px;font-size:16px;font-weight:700;border-radius:10px;width:100%}
 #drawer{display:contents}
 #scrim,#bMenu,#mMute,#mColgar{display:none}
-details{display:grid;gap:8px}
-summary{cursor:pointer}
 h1{margin:0 0 4px;font-size:26px}
 .dim{color:var(--dim);font-size:13px}
 
@@ -68,7 +66,7 @@ aside{grid-column:1;grid-row:1;background:var(--panel);border-right:1px solid va
 .ico.red{color:#ff7a66;background:#3a2222}
 .ico.on{background:var(--acc);color:#1b1d1a}
 
-/* Panel inferior izquierdo (Usuario + 3 botones en fila como Discord) */
+/* Panel inferior izquierdo */
 #panel{grid-column:1;grid-row:2;background:#1a1c19;border-top:1px solid var(--line);border-right:1px solid var(--line);padding:12px 10px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;min-width:0}
 #vbox{border-bottom:1px solid var(--line);padding-bottom:8px;display:flex;flex-direction:column;gap:8px}
 .vinfo{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -80,7 +78,7 @@ aside{grid-column:1;grid-row:1;background:var(--panel);border-right:1px solid va
 .meinfo{flex:1;min-width:0;font-size:15px;line-height:1.2;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #meico{display:flex;align-items:center;gap:2px;flex:none}
 
-/* Panel inferior derecho (Barra de mensaje unificada + botón +) */
+/* Panel inferior derecho */
 #bottom{grid-column:2;grid-row:2;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px;display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
 #send{position:relative;display:flex;align-items:center;width:100%}
 .input-box{display:flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:0 10px 0 12px;width:100%;min-height:58px}
@@ -95,7 +93,7 @@ aside{grid-column:1;grid-row:1;background:var(--panel);border-right:1px solid va
 #bEmo:hover,#bGif:hover{background:#383d36;color:var(--acc)}
 #bSend{padding:6px 14px;font-size:14px;font-weight:600;flex:none}
 
-.chk{display:flex;align-items:center;gap:8px;margin:10px 0}
+.chk{display:flex;align-items:center;gap:8px;margin:4px 0}
 .chk input{width:auto;accent-color:var(--acc)}
 aside h2{font-size:13px;color:var(--dim);margin:8px 0 2px;font-weight:600}
 .row{display:flex;gap:2px}
@@ -109,8 +107,12 @@ aside h2{font-size:13px;color:var(--dim);margin:8px 0 2px;font-weight:600}
 .vp input[type=range]{flex-basis:100%;padding:0;border:0;background:none;accent-color:var(--acc)}
 #add{width:100%;margin-top:4px}
 main{grid-column:2;grid-row:1;display:flex;flex-direction:column;min-width:0;min-height:0}
-#bar{padding:10px 14px;border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-#bar b{margin-right:auto}
+#bar{padding:8px 14px;border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#bar b#title{margin-right:auto}
+.inv-box{display:inline-flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:3px 6px 3px 10px;font-size:13px;flex:none}
+.inv-box code{font:700 13px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:var(--acc)}
+.inv-box .ico{width:28px;height:28px;border-radius:6px}
+#bCopiarCod{padding:4px 9px;font-size:12px;font-weight:600;border-radius:6px}
 #xfers{display:none;border-bottom:1px solid var(--line);background:var(--panel)}
 .xf{display:flex;align-items:center;gap:8px;padding:6px 14px;font-size:13px}
 .xf span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:45%}
@@ -191,7 +193,8 @@ main{grid-column:1;grid-row:1}
 aside{flex:1;border-right:0}
 #panel{border-right:0;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
 #bar{flex-wrap:nowrap;gap:6px;padding:calc(6px + env(safe-area-inset-top)) 8px 6px}
-#bar b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px}
+#bar b#title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px}
+.inv-lbl{display:none}
 #bMenu{display:grid}
 #mMute:not([hidden]),#mColgar:not([hidden]){display:grid}
 .ico{width:40px;height:40px}
@@ -219,37 +222,29 @@ select,input{font-size:16px}
     <div class="lg-head">
       <img class="lg-logo" src="./favicon.png" alt="" onerror="this.remove()">
       <h1>Night Breachers</h1>
-      <p class="dim">Chat, voz y archivos entre amigos, directo entre ustedes. No hay servidor: tu historial queda solo en este dispositivo.</p>
+      <p class="dim">Chat, voz y archivos directo entre ustedes. Cada sala es nueva y no guarda historial en el navegador.</p>
     </div>
     <div class="campo">
-      <label for="nick">Apodo</label>
+      <label for="nick">Usuario</label>
       <input id="nick" maxlength="20" required autocomplete="nickname" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next">
       <small class="err" id="eNick" role="alert"></small>
     </div>
     <div class="campo">
-      <label for="srv">Sala</label>
-      <input id="srv" maxlength="40" required placeholder="ej: los-pibes" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next">
-      <small class="err" id="eSrv" role="alert"></small>
-    </div>
-    <div class="campo">
-      <label for="pwd">Clave de la sala</label>
+      <label for="pwd">Pass</label>
       <div class="clave">
-        <input id="pwd" type="password" required autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+        <input id="pwd" type="password" required autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next">
         <button id="verClave" class="ico" type="button"></button>
       </div>
-      <div class="fila-clave"><small class="dim" id="fuerza"></small><button id="genClave" type="button" class="enlace">Generar una clave</button></div>
+      <div class="fila-clave"><small class="dim" id="fuerza"></small><button id="genClave" type="button" class="enlace">Auto-generar clave</button></div>
       <small class="err" id="ePwd" role="alert"></small>
     </div>
-    <label class="chk"><input type="checkbox" id="recordar"> Recordar la clave y entrar solo en este dispositivo</label>
-    <details id="turnbox">
-      <summary class="dim">Avanzado: servidor TURN (si alguien no logra conectarse)</summary>
-      <input id="turnUrl" placeholder="turn:servidor:3478  (varias separadas por coma)" autocomplete="off">
-      <input id="turnUser" placeholder="Usuario del TURN" autocomplete="off">
-      <input id="turnCred" type="password" placeholder="Clave del TURN" autocomplete="off">
-      <input id="turnWk" placeholder="o URL de tu Worker de Cloudflare (credenciales automáticas)" autocomplete="off">
-      <span class="dim">Se guarda solo en este navegador. Conviene que los dos lo carguen.</span>
-    </details>
-    <button class="on grande" type="submit" id="bEntrar">Entrar</button>
+    <div class="campo">
+      <label for="invCode">Código de invitación <span class="dim">(opcional)</span></label>
+      <input id="invCode" maxlength="20" placeholder="Dejalo vacío para crear sala nueva" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go">
+      <small class="err" id="eInv" role="alert"></small>
+    </div>
+    <label class="chk"><input type="checkbox" id="recordar"> Recordar pass en este navegador</label>
+    <button class="on grande" type="submit" id="bEntrar">Ingresar</button>
     <p class="err" id="eGen" role="alert"></p>
   </form>
 </div>
@@ -290,6 +285,12 @@ select,input{font-size:16px}
     <div id="bar">
       <button id="bMenu" class="ico" type="button"></button>
       <b id="title"></b>
+      <div class="inv-box" title="Código de invitación de esta sala">
+        <span class="inv-lbl dim">Código:</span>
+        <code id="codVal">••••-•••</code>
+        <button id="bVerCod" class="ico" type="button"></button>
+        <button id="bCopiarCod" type="button">Copiar</button>
+      </div>
       <button id="mMute" class="ico" type="button" hidden></button>
       <button id="mColgar" class="ico red" type="button" hidden></button>
     </div>
@@ -340,13 +341,7 @@ select,input{font-size:16px}
   <label class="chk"><input type="checkbox" id="chkPtt"> Pulsar para hablar (botón o tecla V)</label>
   <div class="fila"><button id="bAv">Cambiar foto de perfil</button><button id="bAvQ">Quitar foto</button></div>
   <input type="file" id="avf" accept="image/*" hidden>
-  <p class="dim" id="persist"></p>
-  <div class="fila">
-    <button id="bInvit">Copiar enlace de invitación</button>
-    <button id="bExp">Exportar historial</button>
-    <button id="bLimpiaC">Borrar historial de este canal</button>
-    <button id="bLimpiaT">Borrar todo el historial</button>
-  </div>
+  <p class="dim">Esta sala es temporal: los mensajes y archivos no se guardan en el navegador.</p>
   <form method="dialog"><button class="on">Cerrar</button></form>
 </dialog>
 
@@ -360,12 +355,13 @@ catch {
 }
 
 const $ = id => document.getElementById(id)
-const CHUNK = 256 * 1024, MAXSAVE = 25 * 1048576, GRANDE = 100 * 1048576
+const CHUNK = 256 * 1024, GRANDE = 100 * 1048576
 const SALAS_VOZ = ['Voz 1', 'Voz 2']
 const MAXTXT = 20000
 const CAL = { baja: [1280, 720, 15], media: [1280, 720, 30], alta: [1920, 1080, 30], max: [1920, 1080, 60] }
-let cfg, room, canal = 'general', nick, acts = {}, db = null
+let cfg, room, canal = 'general', nick, salaCodigo = '', codVisible = false, acts = {}
 let estado = { general: { ts: 0, del: false } }, canales = ['general'], noLeidos = new Set()
+let historial = { general: [] }
 let peers = {}, salida = { voz: null, pantalla: null }, enviados = new Set(), remotos = {}
 let volumenes = {}, nuevos = 0, ruido = true, ac = null, sonido = true, avisos = false
 let vozCanal = null, muteado = false, ptt = false, pttOn = false, devMic = '', devOut = '', calidad = 'media'
@@ -379,6 +375,20 @@ const color = n => { let h = 0; for (const ch of String(n)) h = (h * 31 + ch.cha
 const idLimpio = s => String(s || '').replace(/[^\w-]/g, '').slice(0, 24)
 const hue = n => { let h = 0; for (const ch of String(n)) h = (h * 31 + ch.charCodeAt(0)) % 360; return h }
 const colorBg = n => 'hsl(' + hue(n) + ' 45% 38%)'
+
+/* ---------- Código de sala fácil de pronunciar ---------- */
+function generarCodigoSala() {
+  const cons = 'BDFGJKLMNPRSTVZ', voc = 'AEIOU', r = crypto.getRandomValues(new Uint8Array(7))
+  const sil1 = cons[r[0] % cons.length] + voc[r[1] % voc.length]
+  const sil2 = cons[r[2] % cons.length] + voc[r[3] % voc.length]
+  const num = String(((r[4] << 8 | r[5]) % 900) + 100)
+  return sil1 + sil2 + '-' + num
+}
+const normalizarCodigo = v => String(v || '').toUpperCase().replace(/[^A-Z0-9-]+/g, '').replace(/^-+|-+$/g, '').slice(0, 20)
+function pintarCodigoSala() {
+  $('codVal').textContent = codVisible ? salaCodigo : '••••-•••'
+  setIco($('bVerCod'), codVisible ? 'eyeoff' : 'eye', codVisible ? 'Ocultar código de sala' : 'Mostrar código de sala')
+}
 
 const AV_RE = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/
 const avOk = v => (typeof v === 'string' && v.length < 60000 && AV_RE.test(v)) ? v : ''
@@ -413,13 +423,11 @@ const IC = {
   reply: '<polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/>',
   edit: '<path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>',
   trash: '<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/>',
-  radio: '<circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/>'
-}
-Object.assign(IC, {
+  radio: '<circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/>',
   eye: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
   eyeoff: '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>',
   menu: '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>'
-})
+}
 const svg = n => '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[n] + '</svg>'
 function setIco(el, n, tit) { el.innerHTML = svg(n); el.title = tit; el.setAttribute('aria-label', tit) }
 function btnI(n, tit, fn) { const b = document.createElement('button'); setIco(b, n, tit); b.onclick = fn; return b }
@@ -454,128 +462,105 @@ function avisarNuevo(rec) {
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { noVistos = 0; document.title = 'Night Breachers' } })
 
-/* ---------- Historial local (IndexedDB, uno por sala) ---------- */
-function abrirDB() {
-  return new Promise(r => { try {
-    const q = indexedDB.open('rancho-' + cfg.appId, 2)
-    q.onupgradeneeded = () => {
-      const d = q.result; let st
-      if (!d.objectStoreNames.contains('m')) { st = d.createObjectStore('m', { autoIncrement: true }); st.createIndex('c', 'c') }
-      else st = q.transaction.objectStore('m')
-      if (!st.indexNames.contains('i')) st.createIndex('i', 'id')
+/* ---------- Memoria volátil de la sesión (no guarda historial en navegador) ---------- */
+function guardarMem(rec) {
+  const c = rec.c || 'general'
+  if (!historial[c]) historial[c] = []
+  historial[c].push(rec)
+}
+function borrarMemCanal(c) {
+  delete historial[c]
+}
+function tocarMem(id, autor, cambio) {
+  if (!id) return false
+  for (const lista of Object.values(historial)) {
+    const idx = lista.findIndex(v => v.id === id)
+    if (idx !== -1) {
+      const v = lista[idx], ok = autor === 'me' ? v.me : v.de === autor
+      if (!ok || (cambio && v.k !== 't')) return false
+      if (cambio) Object.assign(v, cambio); else lista.splice(idx, 1)
+      return true
     }
-    q.onsuccess = () => r(q.result); q.onerror = () => r(null)
-  } catch { r(null) } })
-}
-function guardar(rec) {
-  if (!db) return
-  try { db.transaction('m', 'readwrite').objectStore('m').add(rec.blob && rec.size > MAXSAVE ? { ...rec, blob: null } : rec) } catch {}
-}
-function cargar(c) {
-  return new Promise(r => { if (!db) return r([])
-    try { const q = db.transaction('m').objectStore('m').index('c').getAll(c); q.onsuccess = () => r(q.result); q.onerror = () => r([]) } catch { r([]) } })
-}
-function borrarHist(c) {
-  if (!db) return
-  try { const q = db.transaction('m', 'readwrite').objectStore('m').index('c').openCursor(IDBKeyRange.only(c))
-    q.onsuccess = () => { const k = q.result; if (k) { k.delete(); k.continue() } } } catch {}
-}
-function tocar(id, autor, cambio) {
-  return new Promise(r => { if (!db || !id) return r(false)
-    try {
-      const q = db.transaction('m', 'readwrite').objectStore('m').index('i').openCursor(IDBKeyRange.only(id))
-      q.onsuccess = () => {
-        const k = q.result; if (!k) return r(false)
-        const v = k.value, ok = autor === 'me' ? v.me : v.de === autor
-        if (!ok || (cambio && v.k !== 't')) return r(false)
-        if (cambio) k.update({ ...v, ...cambio }); else k.delete()
-        r(true)
-      }
-      q.onerror = () => r(false)
-    } catch { r(false) } })
+  }
+  return false
 }
 
 /* ---------- Login ---------- */
 try {
-  $('nick').value = localStorage.getItem('rancho-nick') || ''; $('srv').value = localStorage.getItem('rancho-sala') || ''
-  const t = JSON.parse(localStorage.getItem('rancho-turn') || 'null')
-  if (t) { $('turnUrl').value = t.u; $('turnUser').value = t.us; $('turnCred').value = t.c; $('turnWk').value = t.w || ''; $('turnbox').open = !!(t.u || t.w) }
+  $('nick').value = localStorage.getItem('rancho-nick') || ''
+  const pGuardada = localStorage.getItem('rancho-pwd-guardada') || ''
+  if (pGuardada) { $('pwd').value = pGuardada; $('recordar').checked = true }
+  localStorage.removeItem('rancho-sala')
+  localStorage.removeItem('rancho-turn')
 } catch {}
-let invitado = false
-try {
-  const inv = new URLSearchParams(location.hash.slice(1)).get('sala')
-  if (inv) { $('srv').value = inv.slice(0, 40); invitado = true; history.replaceState(null, '', location.pathname + location.search) }
-  $('recordar').checked = !!localStorage.getItem('rancho-pwd-guardada')
-} catch {}
-;($('nick').value && $('srv').value ? $('pwd') : $('nick').value ? $('srv') : $('nick')).focus()
-window.addEventListener('hashchange', () => {   // enlace de invitación abierto en una pestaña que ya estaba en el login
-  const inv = new URLSearchParams(location.hash.slice(1)).get('sala')
-  if (inv && $('login').style.display !== 'none') { $('srv').value = inv.slice(0, 40); invitado = true; history.replaceState(null, '', location.pathname + location.search); $('pwd').focus() }
+$('invCode').value = ''
+;($('nick').value && $('pwd').value ? $('invCode') : $('nick').value ? $('pwd') : $('nick')).focus()
+
+$('invCode').addEventListener('input', () => {
+  const pos = $('invCode').selectionStart
+  $('invCode').value = $('invCode').value.toUpperCase()
+  try { $('invCode').setSelectionRange(pos, pos) } catch {}
 })
 
-async function ice() {
-  const s = [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }]
-  const urls = $('turnUrl').value.split(/[\s,]+/).filter(x => /^turns?:/i.test(x))
-  if (urls.length) s.push({ urls, username: $('turnUser').value.trim(), credential: $('turnCred').value.trim() })
-  const w = $('turnWk').value.trim()
-  if (/^https:\/\//i.test(w)) {
-    try {
-      const j = await (await fetch(w, { signal: AbortSignal.timeout(5000) })).json()
-      const l = Array.isArray(j.iceServers) ? j.iceServers : j.iceServers ? [j.iceServers] : []
-      l.forEach(x => {
-        const u = (Array.isArray(x.urls) ? x.urls : [x.urls]).filter(y => typeof y === 'string' && /^(stun|turns?):/i.test(y) && !/:53(\?|$)/.test(y))
-        if (u.length) s.push({ ...x, urls: u })
-      })
-    } catch { console.warn('No se pudieron pedir las credenciales TURN al Worker.') }
-  }
-  return { iceServers: s }
-}
 $('f').onsubmit = async e => {
   e.preventDefault()
-  ;['eNick', 'eSrv', 'ePwd', 'eGen'].forEach(i => { $(i).textContent = '' })
-  const ap = $('nick').value.replace(/\s+/g, ' ').trim(), sala = $('srv').value.trim(), clave = $('pwd').value
+  ;['eNick', 'ePwd', 'eInv', 'eGen'].forEach(i => { $(i).textContent = '' })
+  const ap = $('nick').value.replace(/\s+/g, ' ').trim(), clave = $('pwd').value
+  const codIngresado = normalizarCodigo($('invCode').value)
   let primero = null
-  if (ap.length < 2) { $('eNick').textContent = 'Poné un apodo de al menos 2 letras.'; primero = primero || $('nick') }
-  if (!sala) { $('eSrv').textContent = 'Poné el nombre de la sala.'; primero = primero || $('srv') }
+  if (ap.length < 2) { $('eNick').textContent = 'Poné un usuario de al menos 2 letras.'; primero = primero || $('nick') }
   if (!clave) { $('ePwd').textContent = 'Poné la clave de la sala.'; primero = primero || $('pwd') }
+  if ($('invCode').value.trim() && codIngresado.length < 4) { $('eInv').textContent = 'El código de invitación es muy corto.'; primero = primero || $('invCode') }
   if (primero) { primero.focus(); return }
   if (!joinRoom) { $('eGen').textContent = errMotor; return }
   nick = ap; $('nick').value = ap
+  salaCodigo = codIngresado || generarCodigoSala()
+  codVisible = false
   const bt = $('bEntrar'); bt.disabled = true; bt.textContent = 'Conectando…'
   try {
-    localStorage.setItem('rancho-nick', nick); localStorage.setItem('rancho-sala', sala)
-    localStorage.setItem('rancho-turn', JSON.stringify({ u: $('turnUrl').value.trim(), us: $('turnUser').value.trim(), c: $('turnCred').value, w: $('turnWk').value.trim() }))
-    sessionStorage.setItem('rancho-pwd', clave)
+    localStorage.setItem('rancho-nick', nick)
     if ($('recordar').checked) localStorage.setItem('rancho-pwd-guardada', clave); else localStorage.removeItem('rancho-pwd-guardada')
   } catch {}
   try {
-    cfg = { appId: 'rancho-p2p-' + sala.toLowerCase(), password: clave, rtcConfig: await ice() }
-    try { avatares = JSON.parse(localStorage.getItem('rancho-avs-' + cfg.appId) || '{}') } catch {}
+    cfg = {
+      appId: 'rancho-p2p-' + salaCodigo.toLowerCase(),
+      password: clave,
+      rtcConfig: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }] }
+    }
     try { ac = new (window.AudioContext || window.webkitAudioContext)() } catch {}
-    try { navigator.storage?.persist?.() } catch {}
-    db = await abrirDB()
-    try { const g = JSON.parse(localStorage.getItem('canales2-' + cfg.appId))
-      if (g && typeof g === 'object') Object.entries(g).forEach(([c, v]) => fusionar(c, v, false)) } catch {}
+    estado = { general: { ts: 0, del: false } }; canales = ['general']; noLeidos = new Set(); historial = { general: [] }
+    $('invCode').value = ''
     $('login').style.display = 'none'; $('app').style.display = 'grid'
-    iniciarSala(); pintarCanales(); pintarVoz(); uiMedia(); entrar('general')
-    setTimeout(() => { if (!Object.keys(peers).length) sys('Todavía no se conectó nadie. Si tus amigos ya están, revisá que la sala y la clave sean exactamente iguales.') }, 30000)
+    pintarCodigoSala(); iniciarSala(); pintarCanales(); pintarVoz(); uiMedia(); entrar('general')
+    setTimeout(() => { if (!Object.keys(peers).length) sys('Todavía no se conectó nadie. Compartí el código de arriba a la derecha junto con la pass.') }, 30000)
   } catch (err) {
     console.error(err)
     try { if (room) room.leave() } catch {}
     room = null
     $('app').style.display = 'none'; $('login').style.display = 'grid'
     $('eGen').textContent = 'No se pudo conectar. Revisá tu internet y probá de nuevo.'
-  } finally { bt.disabled = false; bt.textContent = 'Entrar' }
+  } finally { bt.disabled = false; bt.textContent = 'Ingresar' }
 }
-$('salir').onclick = () => { try { sessionStorage.removeItem('rancho-pwd'); localStorage.removeItem('rancho-pwd-guardada') } catch {} location.reload() }
+$('salir').onclick = () => { location.reload() }
+
+$('bVerCod').onclick = () => { codVisible = !codVisible; pintarCodigoSala() }
+$('bCopiarCod').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(salaCodigo)
+    $('bCopiarCod').textContent = 'Copiado'
+    setTimeout(() => { $('bCopiarCod').textContent = 'Copiar' }, 1400)
+  } catch {
+    codVisible = true; pintarCodigoSala()
+    prompt('Copiá el código de invitación:', salaCodigo)
+  }
+}
 
 /* ---------- Canales de texto ---------- */
 function recalcular() { canales = Object.keys(estado).filter(c => !estado[c].del) }
-function guardarCanales() { try { localStorage.setItem('canales2-' + cfg.appId, JSON.stringify(estado)) } catch {} }
 function cambiar(c, del) {
-  estado[c] = { ts: Date.now(), del }; recalcular(); guardarCanales()
+  estado[c] = { ts: Date.now(), del }; recalcular()
   acts.sendCan({ t: 'set', c, del, ts: estado[c].ts })
-  if (del) { borrarHist(c); noLeidos.delete(c) }
+  if (del) { borrarMemCanal(c); noLeidos.delete(c) }
 }
 function fusionar(c, v, avisar) {
   c = limpio(String(c))
@@ -584,7 +569,7 @@ function fusionar(c, v, avisar) {
   const antes = estado[c] && !estado[c].del
   estado[c] = { ts: v.ts, del: !!v.del }; recalcular()
   if (avisar && antes !== !v.del) sys((v.del ? 'Se quitó' : 'Se creó') + ' el canal #' + c)
-  if (v.del) { borrarHist(c); noLeidos.delete(c); if (canal === c) entrar('general') }
+  if (v.del) { borrarMemCanal(c); noLeidos.delete(c); if (canal === c) entrar('general') }
 }
 function pintarCanales() {
   $('chs').innerHTML = ''
@@ -595,7 +580,7 @@ function pintarCanales() {
     if (c !== 'general') {
       const x = document.createElement('button'); x.className = 'x'; x.textContent = '✕'; x.title = 'Quitar canal'
       x.setAttribute('aria-label', 'Quitar canal ' + c)
-      x.onclick = () => { if (confirm('¿Quitar #' + c + ' para todos? Se borra también su historial.')) {
+      x.onclick = () => { if (confirm('¿Quitar #' + c + ' para todos?')) {
         cambiar(c, true); if (canal === c) entrar('general'); else pintarCanales() } }
       r.append(x)
     }
@@ -764,7 +749,7 @@ const quitarMsg = id => { const e = elMsg(id); if (e) e.remove() }
 function btn(txt, tit, fn) { const b = document.createElement('button'); b.textContent = txt; b.title = tit; b.setAttribute('aria-label', tit); b.onclick = fn; return b }
 function responderA(rec) {
   const thumb = extraerImagenCita(rec)
-  respuesta = { id: rec.id, who: rec.who, t: resumenCita(rec), thumb }
+  respuesta = { id: rec.id, who: rec.who, t: resumenCita(rec), thumb: /^https?:\/\//i.test(thumb) ? thumb : '', localThumb: thumb }
   $('replyTxt').textContent = 'Respondiendo a ' + respuesta.who + ': ' + respuesta.t
   if (thumb) { $('replyThumb').src = thumb; $('replyThumb').hidden = false }
   else { $('replyThumb').removeAttribute('src'); $('replyThumb').hidden = true }
@@ -799,8 +784,9 @@ function add(cls, who, contenido, rec) {
     d.dataset.id = rec.id || ''
     if (rec.re) {
       const q = document.createElement('div'); q.className = 'cita'; q.title = 'Ir al mensaje respondido'
-      if (rec.re.thumb && /^https?:\/\//i.test(rec.re.thumb)) {
-        const im = document.createElement('img'); im.className = 'cita-thumb'; im.src = rec.re.thumb; im.alt = ''; im.loading = 'lazy'
+      const th = rec.re.localThumb || rec.re.thumb
+      if (th && /^(https?:|blob:)/i.test(th)) {
+        const im = document.createElement('img'); im.className = 'cita-thumb'; im.src = th; im.alt = ''; im.loading = 'lazy'
         im.onerror = () => im.remove()
         q.append(im)
       }
@@ -819,11 +805,11 @@ function add(cls, who, contenido, rec) {
     if (rec.me && rec.k === 't') a.append(btnI('edit', 'Editar', () => {
       const t = (prompt('Editar mensaje', rec.t) || '').trim()
       if (!t || t === rec.t) return
-      rec.t = t; tocar(rec.id, 'me', { t, ed: true }); aplicarEdicion(rec.id, t); acts.sendMod({ op: 'e', id: rec.id, c: rec.c, t })
+      rec.t = t; tocarMem(rec.id, 'me', { t, ed: true }); aplicarEdicion(rec.id, t); acts.sendMod({ op: 'e', id: rec.id, c: rec.c, t })
     }))
     if (rec.me) a.append(btnI('trash', 'Borrar para todos', () => {
       if (!confirm('¿Borrar este mensaje para todos?')) return
-      tocar(rec.id, 'me', null); quitarMsg(rec.id); acts.sendMod({ op: 'd', id: rec.id, c: rec.c })
+      tocarMem(rec.id, 'me', null); quitarMsg(rec.id); acts.sendMod({ op: 'd', id: rec.id, c: rec.c })
     }))
     cu.append(a)
   }
@@ -837,7 +823,7 @@ function pintarMsg(rec) {
   if (rec.k === 't') return add(cls, rec.who, renderTexto(rec.t), rec)
   const w = document.createElement('div'); w.className = 'adj'
   if (!rec.blob) {
-    w.textContent = nombreOk(rec.nombre) + ' (' + fmt(rec.size) + (rec.disco ? ') — guardado en tu disco' : ') — demasiado grande para guardarse en el historial')
+    w.textContent = nombreOk(rec.nombre) + ' (' + fmt(rec.size) + (rec.disco ? ') — guardado en tu disco' : ')')
     return add(cls, rec.who, w, rec)
   }
   const url = URL.createObjectURL(rec.blob), m = mimeOk(rec.mime)
@@ -882,7 +868,7 @@ setInterval(() => {
   const pcs = room && room.getPeers ? room.getPeers() : {}, malos = []
   Object.entries(pcs).forEach(([id, pc]) => { if (pc.connectionState === 'failed') malos.push((peers[id] && peers[id].nick) || 'alguien') })
   const cambio = malos.join() !== fallos.join(); fallos = malos
-  if (cambio && malos.length) sys('No se pudo conectar con ' + malos.join(', ') + '. Probá recargar la página o cargá un TURN.')
+  if (cambio && malos.length) sys('No se pudo conectar con ' + malos.join(', ') + '. Probá recargar la página.')
 }, 3000)
 window.addEventListener('offline', () => sys('Sin internet. Se reconecta solo cuando vuelva.'))
 window.addEventListener('online', () => { sys('Volvió internet, reconectando…'); setTimeout(() => location.reload(), 1500) })
@@ -940,14 +926,13 @@ function iniciarSala() {
     const av = avOk(p.av)
     peers[id] = { nick: n, canal: c, voz: SALAS_VOZ.includes(p.voz) ? p.voz : null, av }
     if (av) avatares[n] = av; else delete avatares[n]
-    try { localStorage.setItem('rancho-avs-' + cfg.appId, JSON.stringify(avatares)) } catch {}
     if (peers[id].voz !== vozCanal) quitarRemoto(id)
     pintarPeers(); pintarVoz(); sincronizar()
   })
   onCan(m => {
     if (m.t === 'estado' && m.e) Object.entries(m.e).forEach(([c, v]) => fusionar(c, v, false))
     if (m.t === 'set') fusionar(m.c, { ts: m.ts, del: m.del }, true)
-    guardarCanales(); pintarCanales()
+    pintarCanales()
   })
   onMsg((m, id) => {
     const re = m.re && typeof m.re === 'object' ? { id: idLimpio(m.re.id), who: String(m.re.who).slice(0, 20), t: String(m.re.t).slice(0, 80), thumb: typeof m.re.thumb === 'string' && /^https?:\/\//i.test(m.re.thumb) ? m.re.thumb.slice(0, 500) : '' } : null
@@ -955,8 +940,8 @@ function iniciarSala() {
   })
   onMod((m, id) => {
     const mid = idLimpio(m.id)
-    if (m.op === 'e') tocar(mid, id, { t: String(m.t).slice(0, MAXTXT), ed: true }).then(ok => ok && aplicarEdicion(mid, String(m.t).slice(0, MAXTXT)))
-    if (m.op === 'd') tocar(mid, id, null).then(ok => ok && quitarMsg(mid))
+    if (m.op === 'e' && tocarMem(mid, id, { t: String(m.t).slice(0, MAXTXT), ed: true })) aplicarEdicion(mid, String(m.t).slice(0, MAXTXT))
+    if (m.op === 'd' && tocarMem(mid, id, null)) quitarMsg(mid)
   })
 
   onFile(async (buf, id, meta) => {
@@ -990,19 +975,19 @@ function iniciarSala() {
 function recibir(rec, pid) {
   const c = limpio(String(rec.c || '')) || 'general'
   if (estado[c] && estado[c].del) return
-  if (!estado[c]) { estado[c] = { ts: 0, del: false }; recalcular(); guardarCanales() }
+  if (!estado[c]) { estado[c] = { ts: 0, del: false }; recalcular() }
   rec.c = c; rec.who = (peers[pid] && peers[pid].nick) || 'alguien'; rec.de = pid; rec.ts = Date.now()
-  guardar(rec); ping(); avisarNuevo(rec)
+  guardarMem(rec); ping(); avisarNuevo(rec)
   if (c === canal) pintarMsg(rec); else { noLeidos.add(c); pintarCanales() }
 }
-async function entrar(c) {
+function entrar(c) {
   cerrarMenu()
   canal = c; noLeidos.delete(c); ultimoDia = ''
   $('title').textContent = '# ' + c; $('msgs').innerHTML = ''; nuevos = 0; botonBajar()
   pintarCanales(); pintarPeers()
   acts.sendPerfil(perfil())
-  const h = await cargar(c)
-  if (canal === c) { h.forEach(pintarMsg); bajar() }
+  ;(historial[c] || []).forEach(pintarMsg)
+  bajar()
 }
 
 /* ---------- Transferencias ---------- */
@@ -1043,8 +1028,9 @@ function mandar() {
   $('cmds').style.display = 'none'
   if (comando(t)) return
   const re = respuesta
+  const reWire = re ? { id: re.id, who: re.who, t: re.t, thumb: re.thumb } : null
   const rec = { k: 't', c: canal, id: nuevoId(), ts: Date.now(), t, who: nick, me: true, re }
-  acts.sendMsg({ c: canal, t, id: rec.id, re }); guardar(rec); pintarMsg(rec)
+  acts.sendMsg({ c: canal, t, id: rec.id, re: reWire }); guardarMem(rec); pintarMsg(rec)
   $('txt').value = ''; crece(); $('replyX').onclick()
 }
 $('bSend').onclick = mandar
@@ -1062,7 +1048,7 @@ async function enviarArchivo(f) {
   if (!f) return
   const c = canal, nombre = nombreOk(f.name || 'imagen.png'), mime = mimeOk(f.type), grande = f.size > GRANDE
   const rec = { k: 'f', c, id: nuevoId(), ts: Date.now(), who: nick, me: true, nombre, size: f.size, mime, blob: f }
-  guardar(rec); pintarMsg(rec)
+  guardarMem(rec); pintarMsg(rec)
   const total = Math.max(1, Math.ceil(f.size / CHUNK)), fid = nuevoId(), meta = { fid, total, nombre, size: f.size, mime, c }
   const e = envios[fid] = { dest: grande ? new Set() : null, cancelado: false, no: 0, nombre }
   const ui = xfer((grande ? 'Esperando que acepten ' : 'Enviando ') + nombre, () => { e.cancelado = true; acts.sendCtl({ t: 'cancel', fid }) })
@@ -1192,7 +1178,7 @@ $('bScr').onclick = async () => {
   } catch { salida.pantalla = null }
 }
 
-/* ---------- Sonido, avisos, ajustes y datos ---------- */
+/* ---------- Sonido, avisos, ajustes y perfil ---------- */
 $('chkSnd').onchange = () => {
   sonido = $('chkSnd').checked
   try { localStorage.setItem('rancho-sonido', sonido ? '1' : '0') } catch {}
@@ -1220,7 +1206,6 @@ $('ajus').onclick = async () => {
   $('selOut').disabled = !('setSinkId' in HTMLMediaElement.prototype)
   $('selCal').value = calidad; $('chkPtt').checked = ptt
   $('chkSnd').checked = sonido; $('chkAvi').checked = avisos; $('chkRuido').checked = ruido
-  try { $('persist').textContent = 'Almacenamiento protegido contra borrado automático: ' + ((await navigator.storage.persisted()) ? 'sí' : 'no (el navegador puede borrar el historial si le falta espacio)') } catch {}
   $('cfgd').showModal()
 }
 $('selMic').onchange = async () => { devMic = $('selMic').value; guardarAj(); if (salida.voz) { detener('voz'); try { await iniciarMic() } catch { sys('No se pudo usar ese micrófono.') } } }
@@ -1241,20 +1226,6 @@ async function subirFoto(file) {
 $('avf').onchange = e => { subirFoto(e.target.files[0]); e.target.value = '' }
 $('bAv').onclick = () => $('avf').click()
 $('bAvQ').onclick = () => { miAv = ''; try { localStorage.removeItem('rancho-avatar') } catch {} acts.sendPerfil(perfil()); pintarPeers() }
-$('bExp').onclick = async () => {
-  if (!db) return
-  const todo = await new Promise(r => { const q = db.transaction('m').objectStore('m').getAll(); q.onsuccess = () => r(q.result); q.onerror = () => r([]) })
-  const out = todo.map(({ blob, ...x }) => ({ ...x, adjunto: blob ? 'archivo no incluido en la exportación' : undefined }))
-  const a = document.createElement('a')
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' }))
-  a.download = 'historial-' + new Date().toISOString().slice(0, 10) + '.json'; a.click()
-}
-$('bLimpiaC').onclick = () => { if (confirm('¿Borrar el historial de #' + canal + ' solo en este navegador?')) { borrarHist(canal); $('msgs').innerHTML = ''; ultimoDia = '' } }
-$('bLimpiaT').onclick = () => {
-  if (!db || !confirm('¿Borrar TODO el historial de esta sala en este navegador?')) return
-  try { db.transaction('m', 'readwrite').objectStore('m').clear() } catch {}
-  $('msgs').innerHTML = ''; ultimoDia = ''
-}
 
 /* ---------- Emojis (nativo instantáneo, sin descargas) ---------- */
 const EMO_CATS = [
@@ -1370,7 +1341,7 @@ $('txt').addEventListener('input', ayudaCmds)
 document.addEventListener('click', e => { if (!$('cmds').contains(e.target) && e.target !== $('txt')) $('cmds').style.display = 'none' })
 document.addEventListener('keydown', e => { if (e.key === 'Escape') $('cmds').style.display = 'none' })
 
-/* ---------- Login: ver clave, generar clave, fuerza ---------- */
+/* ---------- Login: ver clave, auto-generar clave, fuerza ---------- */
 $('verClave').onclick = () => {
   const ver = $('pwd').type === 'password'
   $('pwd').type = ver ? 'text' : 'password'; setIco($('verClave'), ver ? 'eyeoff' : 'eye', ver ? 'Ocultar clave' : 'Mostrar clave')
@@ -1384,17 +1355,12 @@ function fuerza() {
   else { f.textContent = 'Clave buena.'; f.className = 'dim bien' }
 }
 $('pwd').addEventListener('input', fuerza)
-;[['nick', 'eNick'], ['srv', 'eSrv'], ['pwd', 'ePwd']].forEach(([c, e]) => $(c).addEventListener('input', () => { $(e).textContent = ''; $('eGen').textContent = '' }))
+;[['nick', 'eNick'], ['pwd', 'ePwd'], ['invCode', 'eInv']].forEach(([c, e]) => $(c).addEventListener('input', () => { $(e).textContent = ''; $('eGen').textContent = '' }))
 $('genClave').onclick = async () => {
   const abc = 'abcdefghjkmnpqrstuvwxyz23456789', r = crypto.getRandomValues(new Uint8Array(16))
   const c = [...r].map(x => abc[x % abc.length]).join('').replace(/(.{4})(?=.)/g, '$1-')
   $('pwd').value = c; $('pwd').type = 'text'; setIco($('verClave'), 'eyeoff', 'Ocultar clave'); fuerza()
-  try { await navigator.clipboard.writeText(c); $('fuerza').textContent += ' Copiada: pasásela a tus amigos por un chat privado.' } catch {}
-}
-$('bInvit').onclick = async () => {
-  const url = location.origin + location.pathname + '#sala=' + encodeURIComponent($('srv').value.trim())
-  try { await navigator.clipboard.writeText(url); sys('Enlace copiado. Tus amigos solo ponen su apodo y la clave (la clave no va en el enlace).') } catch { prompt('Copiá este enlace', url) }
-  $('cfgd').close()
+  try { await navigator.clipboard.writeText(c); $('fuerza').textContent += ' Copiada.' } catch {}
 }
 
 /* ---------- Celular: menú lateral, teclado, pantalla encendida ---------- */
@@ -1413,7 +1379,7 @@ document.addEventListener('touchend', e => {
   if (dy < 50) { if (!abierto && toque.x < 28 && dx > 70) abrirMenu(true); else if (abierto && dx < -70) abrirMenu(false) }
   toque = null
 }, { passive: true })
-if (tactil && window.visualViewport) {   // el teclado achica la pantalla visible: la app se ajusta
+if (tactil && window.visualViewport) {
   const vv = window.visualViewport
   const ajustar = () => { if (vv.scale > 1.01) return; document.documentElement.style.setProperty('--vh', Math.round(vv.height) + 'px'); window.scrollTo(0, 0) }
   vv.addEventListener('resize', ajustar); vv.addEventListener('scroll', () => window.scrollTo(0, 0)); ajustar()
@@ -1423,10 +1389,11 @@ let wake = null
 async function pedirWake() { try { if ('wakeLock' in navigator && !wake) { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null }) } } catch {} }
 function soltarWake() { try { if (wake) wake.release() } catch {} wake = null }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && vozCanal) pedirWake() })
-if (!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia)) $('bScr').hidden = true   // en el celular no se puede compartir pantalla
+if (!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia)) $('bScr').hidden = true
 
 /* ---------- Iconos iniciales ---------- */
 setIco($('verClave'), 'eye', 'Mostrar clave')
+setIco($('bVerCod'), 'eye', 'Mostrar código de sala')
 setIco($('bMenu'), 'menu', 'Menú')
 setIco($('mColgar'), 'colgar', 'Salir del canal de voz')
 crece()
@@ -1437,12 +1404,6 @@ setIco($('bColgar'), 'colgar', 'Salir del canal de voz')
 setIco($('bPtt'), 'radio', 'Mantené para hablar')
 $('bColgar').onclick = () => salirVoz()
 uiMedia()
-
-/* ---------- Auto-login en recarga ---------- */
-try {
-  const p = sessionStorage.getItem('rancho-pwd') || localStorage.getItem('rancho-pwd-guardada')
-  if (!invitado && p && $('nick').value && $('srv').value) { $('pwd').value = p; $('f').requestSubmit() }
-} catch {}
 </script>
 </body>
 </html>
