@@ -40,19 +40,11 @@ textarea{resize:none;display:block;max-height:140px;overflow-y:hidden}
 .campo label{font-size:13px;color:var(--dim);font-weight:600}
 .campo input{font-size:16px;padding:12px 13px}
 #invCode{text-transform:uppercase;letter-spacing:.08em;font-weight:700}
-.clave{display:flex;gap:6px}
-.clave input{flex:1;min-width:0}
-.clave .ico{width:46px;height:46px}
-.fila-clave{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.fila-clave .dim{flex:1}
-.enlace{background:none;border:0;padding:2px 0;color:var(--acc);font-size:13px;text-decoration:underline;white-space:nowrap}
 .err{color:#ff8a76;font-size:12px}
 .err:empty{display:none}
-.mal{color:var(--acc)}
-.bien{color:var(--ok)}
 .grande{padding:13px;font-size:16px;font-weight:700;border-radius:10px;width:100%}
 #drawer{display:contents}
-#scrim,#bMenu,#mMute,#mColgar{display:none}
+#scrim,#bMenu,#mMute,#mDeaf,#mColgar{display:none}
 h1{margin:0 0 4px;font-size:26px}
 .dim{color:var(--dim);font-size:13px}
 
@@ -73,11 +65,15 @@ aside{grid-column:1;grid-row:1;background:var(--panel);border-right:1px solid va
 .vinfo b{color:var(--ok);font-size:14px}
 .fila-ico{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .scr-modo{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:12px;color:var(--txt);max-width:100%}
-#me{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 8px;height:58px}
-#mehead{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
-#meav .av{width:42px;height:42px;font-size:18px;margin:0;cursor:pointer}
-.meinfo{flex:1;min-width:0;font-size:15px;line-height:1.2;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#me{display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 8px;height:58px}
+#mehead{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+#meav .av{width:40px;height:40px;font-size:17px;margin:0;cursor:pointer}
+.mewrap{min-width:0;flex:1;display:flex;align-items:center;gap:5px}
+.meinfo{min-width:0;font-size:15px;line-height:1.2;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-badges{display:inline-flex;align-items:center;gap:3px;flex:none;color:#ff7a66}
+.st-badges svg{width:14px;height:14px;display:block}
 #meico{display:flex;align-items:center;gap:2px;flex:none}
+#meico .ico{width:31px;height:31px}
 
 /* Panel inferior derecho */
 #bottom{grid-column:2;grid-row:2;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px;display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
@@ -104,7 +100,8 @@ aside h2{font-size:13px;color:var(--dim);margin:8px 0 2px;font-weight:600}
 .ch.new::after{content:" •";color:var(--acc)}
 .x{border:0;background:none;color:var(--dim);padding:7px 8px}
 .x:hover{color:#d9674f}
-.vp{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;padding:2px 0 2px 14px}
+.vp{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;padding:2px 0 2px 14px}
+.vp .vp-nom{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:165px}
 .vp input[type=range]{flex-basis:100%;padding:0;border:0;background:none;accent-color:var(--acc)}
 #add{width:100%;margin-top:4px}
 main{grid-column:2;grid-row:1;display:flex;flex-direction:column;min-width:0;min-height:0}
@@ -208,9 +205,9 @@ aside{flex:1;border-right:0}
 #bar b#title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px}
 .inv-lbl{display:none}
 #bMenu{display:grid}
-#mMute:not([hidden]),#mColgar:not([hidden]){display:grid}
-.ico{width:40px;height:40px}
-#meico .ico{height:42px}
+#mMute:not([hidden]),#mDeaf:not([hidden]),#mColgar:not([hidden]){display:grid}
+.ico{width:38px;height:38px}
+#meico .ico{width:36px;height:38px}
 #msgs{padding:10px}
 .av{width:32px;height:32px}
 .acc button{padding:9px 12px}
@@ -240,15 +237,6 @@ select,input{font-size:16px}
       <label for="nick">Usuario</label>
       <input id="nick" maxlength="20" required autocomplete="nickname" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next">
       <small class="err" id="eNick" role="alert"></small>
-    </div>
-    <div class="campo">
-      <label for="pwd">Pass</label>
-      <div class="clave">
-        <input id="pwd" type="password" required autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next">
-        <button id="verClave" class="ico" type="button"></button>
-      </div>
-      <div class="fila-clave"><small class="dim" id="fuerza"></small><button id="genClave" type="button" class="enlace">Auto-generar clave</button></div>
-      <small class="err" id="ePwd" role="alert"></small>
     </div>
     <div class="campo">
       <label for="invCode">Código de invitación <span class="dim">(opcional)</span></label>
@@ -287,10 +275,14 @@ select,input{font-size:16px}
     <div id="me">
       <div id="mehead">
         <div id="meav"></div>
-        <div class="meinfo" id="menom"></div>
+        <div class="mewrap">
+          <div class="meinfo" id="menom"></div>
+          <span class="st-badges" id="meSt"></span>
+        </div>
       </div>
       <div id="meico">
         <button id="bMute" class="ico" disabled></button>
+        <button id="bDeaf" class="ico" disabled></button>
         <button id="ajus" class="ico"></button>
         <button id="salir" class="ico"></button>
       </div>
@@ -304,12 +296,13 @@ select,input{font-size:16px}
       <b id="title"></b>
       <div class="inv-box" title="Código de invitación de esta sala">
         <span class="inv-lbl dim">Código:</span>
-        <code id="codVal">•••••••</code>
+        <code id="codVal">••••••••••</code>
         <button id="bVerCod" class="ico" type="button"></button>
         <button id="bCopiarCod" type="button">Copiar</button>
       </div>
       <button id="bHist" class="ico" type="button"></button>
       <button id="mMute" class="ico" type="button" hidden></button>
+      <button id="mDeaf" class="ico" type="button" hidden></button>
       <button id="mColgar" class="ico red" type="button" hidden></button>
     </div>
     <div id="xfers"></div>
@@ -409,7 +402,7 @@ let estado = { general: { ts: 0, del: false } }, canales = ['general'], noLeidos
 let historial = { general: [] }
 let peers = {}, salida = { voz: null, pantalla: null }, enviados = new Set(), remotos = {}
 let volumenes = {}, nuevos = 0, ruido = true, ac = null, sonido = true, avisos = false
-let vozCanal = null, muteado = false, ptt = false, pttOn = false, devMic = '', devOut = '', calidad = 'media', scrAudio = 'auto'
+let vozCanal = null, muteado = false, ensordecido = false, ptt = false, pttOn = false, devMic = '', devOut = '', calidad = 'media', scrAudio = 'auto'
 let respuesta = null, ultimoDia = '', noVistos = 0, miAv = '', avatares = {}
 const rx = {}, envios = {}, avisados = new Set()
 
@@ -421,17 +414,19 @@ const idLimpio = s => String(s || '').replace(/[^\w-]/g, '').slice(0, 24)
 const hue = n => { let h = 0; for (const ch of String(n)) h = (h * 31 + ch.charCodeAt(0)) % 360; return h }
 const colorBg = n => 'hsl(' + hue(n) + ' 45% 38%)'
 
-/* ---------- Código de sala sin guiones ---------- */
+/* ---------- Código único de sala sin guiones (10 caracteres) ---------- */
 function generarCodigoSala() {
-  const cons = 'BDFGJKLMNPRSTVZ', voc = 'AEIOU', r = crypto.getRandomValues(new Uint8Array(7))
+  const cons = 'BDFGJKLMNPRSTVZ', voc = 'AEIOU', alf = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+  const r = crypto.getRandomValues(new Uint8Array(10))
   const sil1 = cons[r[0] % cons.length] + voc[r[1] % voc.length]
   const sil2 = cons[r[2] % cons.length] + voc[r[3] % voc.length]
   const num = String(((r[4] << 8 | r[5]) % 900) + 100)
-  return sil1 + sil2 + num
+  const extra = alf[r[6] % alf.length] + alf[r[7] % alf.length] + alf[r[8] % alf.length]
+  return sil1 + sil2 + num + extra
 }
 const normalizarCodigo = v => String(v || '').toUpperCase().replace(/[^A-Z0-9]+/g, '').slice(0, 20)
 function pintarCodigoSala() {
-  $('codVal').textContent = codVisible ? salaCodigo : '•••••••'
+  $('codVal').textContent = codVisible ? salaCodigo : '••••••••••'
   setIco($('bVerCod'), codVisible ? 'eyeoff' : 'eye', codVisible ? 'Ocultar código de sala' : 'Mostrar código de sala')
 }
 
@@ -460,6 +455,8 @@ const nombreOk = n => String(n || 'archivo').replace(/[\\/:*?"<>|]+/g, '_').slic
 const IC = {
   mic: '<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/>',
   micoff: '<line x1="1" y1="1" x2="23" y2="23"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V4a3 3 0 0 0-5.94-.6"/><path d="M17 16.95A7 7 0 0 1 5 12v-2m14 0v2a7 7 0 0 1-.11 1.23"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/>',
+  deaf: '<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>',
+  deafoff: '<line x1="1" y1="1" x2="23" y2="23"/><path d="M3 18v-6a9 9 0 0 1 14.37-7.24"/><path d="M20.66 9.5A9 9 0 0 1 21 12v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>',
   gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
   salir: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>',
   monitor: '<rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>',
@@ -477,6 +474,16 @@ const IC = {
 const svg = n => '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[n] + '</svg>'
 function setIco(el, n, tit) { el.innerHTML = svg(n); el.title = tit; el.setAttribute('aria-label', tit) }
 function btnI(n, tit, fn) { const b = document.createElement('button'); setIco(b, n, tit); b.onclick = fn; return b }
+function crearBadgesEstado(isMute, isDeaf) {
+  const s = document.createElement('span'); s.className = 'st-badges'
+  if (isMute) {
+    const b = document.createElement('span'); b.title = 'Micrófono silenciado'; b.innerHTML = svg('micoff'); s.append(b)
+  }
+  if (isDeaf) {
+    const b = document.createElement('span'); b.title = 'Ensordecido'; b.innerHTML = svg('deafoff'); s.append(b)
+  }
+  return s
+}
 
 /* ---------- Historial de cambios desde GitHub API ---------- */
 function leerCacheHist() {
@@ -603,7 +610,7 @@ const guardarAj = () => { try { localStorage.setItem('rancho-aj', JSON.stringify
 /* ---------- Sonido suave de mensaje nuevo ---------- */
 ;['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, () => { if (ac && ac.state === 'suspended') ac.resume() }))
 function ping() {
-  if (!sonido || !ac) return
+  if (!sonido || !ac || ensordecido) return
   try {
     const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain()
     o.type = 'sine'; o.frequency.setValueAtTime(740, t); o.frequency.setValueAtTime(988, t + 0.08)
@@ -643,31 +650,30 @@ function tocarMem(id, autor, cambio) {
   return false
 }
 
-/* ---------- Login ---------- */
+/* ---------- Login (solo Usuario + Código opcional) ---------- */
 try {
   $('nick').value = localStorage.getItem('rancho-nick') || ''
-  const pGuardada = localStorage.getItem('rancho-pwd-guardada') || ''
-  if (pGuardada) $('pwd').value = pGuardada
+  localStorage.removeItem('rancho-pwd-guardada')
   localStorage.removeItem('rancho-sala')
   localStorage.removeItem('rancho-turn')
 } catch {}
 $('invCode').value = ''
-;($('nick').value && $('pwd').value ? $('invCode') : $('nick').value ? $('pwd') : $('nick')).focus()
+;($('nick').value ? $('invCode') : $('nick')).focus()
 
 $('invCode').addEventListener('input', () => {
   const pos = $('invCode').selectionStart
   $('invCode').value = $('invCode').value.toUpperCase()
   try { $('invCode').setSelectionRange(pos, pos) } catch {}
 })
+;[['nick', 'eNick'], ['invCode', 'eInv']].forEach(([c, e]) => $(c).addEventListener('input', () => { $(e).textContent = ''; $('eGen').textContent = '' }))
 
 $('f').onsubmit = async e => {
   e.preventDefault()
-  ;['eNick', 'ePwd', 'eInv', 'eGen'].forEach(i => { $(i).textContent = '' })
-  const ap = $('nick').value.replace(/\s+/g, ' ').trim(), clave = $('pwd').value
+  ;['eNick', 'eInv', 'eGen'].forEach(i => { $(i).textContent = '' })
+  const ap = $('nick').value.replace(/\s+/g, ' ').trim()
   const codIngresado = normalizarCodigo($('invCode').value)
   let primero = null
   if (ap.length < 2) { $('eNick').textContent = 'Poné un usuario de al menos 2 letras.'; primero = primero || $('nick') }
-  if (!clave) { $('ePwd').textContent = 'Poné la pass de la sala.'; primero = primero || $('pwd') }
   if ($('invCode').value.trim() && codIngresado.length < 4) { $('eInv').textContent = 'El código de invitación es muy corto.'; primero = primero || $('invCode') }
   if (primero) { primero.focus(); return }
   if (!joinRoom) { $('eGen').textContent = errMotor; return }
@@ -677,12 +683,12 @@ $('f').onsubmit = async e => {
   const bt = $('bEntrar'); bt.disabled = true; bt.textContent = 'Conectando…'
   try {
     localStorage.setItem('rancho-nick', nick)
-    localStorage.setItem('rancho-pwd-guardada', clave)
   } catch {}
   try {
+    const codLower = salaCodigo.toLowerCase()
     cfg = {
-      appId: 'rancho-p2p-' + salaCodigo.toLowerCase(),
-      password: clave,
+      appId: 'nb-sala-' + codLower,
+      password: 'nb-key-' + codLower,
       rtcConfig: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }] }
     }
     try { ac = new (window.AudioContext || window.webkitAudioContext)() } catch {}
@@ -1009,6 +1015,7 @@ function pintarMe() {
   const m = $('meav'); m.innerHTML = ''
   const av = avatar(nick, 'yo'); av.title = 'Cambiar mi foto'; av.onclick = () => $('avf').click(); m.append(av)
   $('menom').textContent = nick
+  $('meSt').replaceChildren(crearBadgesEstado(muteado, ensordecido))
 }
 function pintarPeers() {
   pintarMe(); pintarVoz()
@@ -1028,10 +1035,14 @@ function pintarVoz() {
     const b = document.createElement('button'); b.className = 'ch' + (vozCanal === sala ? ' on' : ''); b.textContent = '🔊 ' + sala
     b.title = vozCanal === sala ? 'Salir de ' + sala : 'Entrar a ' + sala
     b.onclick = () => vozCanal === sala ? salirVoz() : unirVoz(sala); v.append(b)
-    const quienes = [...(vozCanal === sala ? [['yo', nick]] : []), ...Object.entries(peers).filter(([, p]) => p.voz === sala).map(([id, p]) => [id, p.nick])]
-    quienes.forEach(([k, n]) => {
+    const quienes = [
+      ...(vozCanal === sala ? [['yo', nick, muteado, ensordecido]] : []),
+      ...Object.entries(peers).filter(([, p]) => p.voz === sala).map(([id, p]) => [id, p.nick, !!p.mute, !!p.deaf])
+    ]
+    quienes.forEach(([k, n, isMute, isDeaf]) => {
       const d = document.createElement('div'); d.className = 'vp'
-      const t = document.createElement('span'); t.textContent = n + (k === 'yo' ? ' (vos)' : ''); d.append(avatar(n, k, null, 'sm'), t)
+      const t = document.createElement('span'); t.className = 'vp-nom'; t.textContent = n + (k === 'yo' ? ' (vos)' : '')
+      d.append(avatar(n, k, null, 'sm'), t, crearBadgesEstado(isMute, isDeaf))
       if (k !== 'yo' && remotos[k] && remotos[k].voz) {
         const r = document.createElement('input'); r.type = 'range'; r.min = 0; r.max = 1; r.step = 0.05
         r.value = volumenes[k] ?? 1; r.title = 'Volumen de ' + n; r.setAttribute('aria-label', 'Volumen de ' + n)
@@ -1044,7 +1055,10 @@ function pintarVoz() {
 }
 
 /* ---------- Sala única ---------- */
-const perfil = () => ({ nick, canal, voz: vozCanal, av: miAv })
+const perfil = () => ({ nick, canal, voz: vozCanal, av: miAv, mute: muteado, deaf: ensordecido })
+function enviarPerfil() {
+  if (acts && acts.sendPerfil) acts.sendPerfil(perfil())
+}
 function iniciarSala() {
   room = joinRoom(cfg, 'main')
   const [sendMsg, onMsg] = room.makeAction('chat')
@@ -1057,7 +1071,7 @@ function iniciarSala() {
   acts = { sendMsg, sendPerfil, sendFile, sendCan, sendFin, sendMod, sendCtl }
 
   room.onPeerJoin(id => {
-    peers[id] = { nick: 'alguien', canal: null, voz: null }
+    peers[id] = { nick: 'alguien', canal: null, voz: null, mute: false, deaf: false }
     sendPerfil(perfil(), id); sendCan({ t: 'estado', e: estado }, id); pintarPeers()
   })
   room.onPeerLeave(id => {
@@ -1076,7 +1090,7 @@ function iniciarSala() {
       avisados.add(n); sys('Hay más de una persona con el apodo "' + n + '".')
     }
     const av = avOk(p.av)
-    peers[id] = { nick: n, canal: c, voz: SALAS_VOZ.includes(p.voz) ? p.voz : null, av }
+    peers[id] = { nick: n, canal: c, voz: SALAS_VOZ.includes(p.voz) ? p.voz : null, av, mute: !!p.mute, deaf: !!p.deaf }
     if (av) avatares[n] = av; else delete avatares[n]
     if (peers[id].voz !== vozCanal) quitarRemoto(id)
     pintarPeers(); pintarVoz(); sincronizar()
@@ -1137,7 +1151,7 @@ function entrar(c) {
   canal = c; noLeidos.delete(c); ultimoDia = ''
   $('title').textContent = '# ' + c; $('msgs').innerHTML = ''; nuevos = 0; botonBajar()
   pintarCanales(); pintarPeers()
-  acts.sendPerfil(perfil())
+  enviarPerfil()
   ;(historial[c] || []).forEach(pintarMsg)
   bajar()
 }
@@ -1343,7 +1357,7 @@ document.addEventListener('dragover', e => { e.preventDefault(); document.body.c
 document.addEventListener('dragleave', e => { if (!e.relatedTarget) document.body.classList.remove('drag') })
 document.addEventListener('drop', e => { e.preventDefault(); document.body.classList.remove('drag'); const f = e.dataTransfer.files[0]; if (f) abrirVistaPrevia(f) })
 
-/* ---------- Voz y pantalla ---------- */
+/* ---------- Voz, ensordecerse y pantalla ---------- */
 const restricciones = () => ({ echoCancellation: true, noiseSuppression: ruido, autoGainControl: true })
 const vig = {}
 function vigilar(key, stream) {
@@ -1360,17 +1374,30 @@ function vigilar(key, stream) {
 function quitarVigia(key) { const h = vig[key]; if (h) { clearInterval(h.iv); try { h.src.disconnect() } catch {} delete vig[key]; marcar(key, false) } }
 function marcar(key, on) { document.querySelectorAll('[data-k="' + key + '"]').forEach(d => d.classList.toggle('hab', on)) }
 
-function aplicarMic() { const t = salida.voz && salida.voz.getAudioTracks()[0]; if (t) t.enabled = !muteado && (!ptt || pttOn) }
+function aplicarMic() {
+  const t = salida.voz && salida.voz.getAudioTracks()[0]
+  if (t) t.enabled = !muteado && !ensordecido && (!ptt || pttOn)
+}
+function aplicarSalidaAudio() {
+  Object.values(remotos).forEach(r => {
+    if (r.voz) r.voz.muted = ensordecido
+    if (r.pantalla) r.pantalla.muted = ensordecido
+  })
+}
 function uiMedia() {
   const mic = muteado ? 'micoff' : 'mic', tit = muteado ? 'Activar micrófono' : 'Silenciar micrófono'
+  const deafIco = ensordecido ? 'deafoff' : 'deaf', deafTit = ensordecido ? 'Dejar de ensordecer' : 'Ensordecerse (silenciar voz entrante y micrófono)'
   setIco($('bMute'), mic, tit); setIco($('mMute'), mic, tit)
+  setIco($('bDeaf'), deafIco, deafTit); setIco($('mDeaf'), deafIco, deafTit)
   $('bMute').disabled = !salida.voz; $('bMute').classList.toggle('red', muteado); $('mMute').classList.toggle('red', muteado)
-  $('mMute').hidden = !salida.voz; $('mColgar').hidden = !vozCanal
+  $('bDeaf').disabled = !vozCanal; $('bDeaf').classList.toggle('red', ensordecido); $('mDeaf').classList.toggle('red', ensordecido)
+  $('mMute').hidden = !salida.voz; $('mDeaf').hidden = !vozCanal; $('mColgar').hidden = !vozCanal
   $('bPtt').hidden = !(ptt && salida.voz)
   $('vbox').hidden = !vozCanal; $('vsala').textContent = vozCanal || ''
   setIco($('bScr'), 'monitor', salida.pantalla ? 'Dejar de compartir pantalla' : 'Compartir pantalla'); $('bScr').classList.toggle('on', !!salida.pantalla)
   $('scrCalVivo').hidden = !salida.pantalla
   if (salida.pantalla) $('scrCalVivo').value = calidad
+  pintarPeers()
 }
 async function aplicarCalidadPantalla(nuevaCal) {
   calidad = nuevaCal; guardarAj()
@@ -1391,13 +1418,14 @@ async function iniciarMic() {
 }
 async function unirVoz(s) {
   if (vozCanal) await salirVoz()
-  vozCanal = s; pintarVoz(); uiMedia(); acts.sendPerfil(perfil()); pedirWake()
+  vozCanal = s; uiMedia(); enviarPerfil(); pedirWake()
   try { await iniciarMic() } catch { sys('No se pudo usar el micrófono. Revisá el permiso del navegador.') }
   sincronizar()
 }
 async function salirVoz() {
   detener('voz'); detener('pantalla'); quitarTodosRemotos(); vozCanal = null; soltarWake()
-  pintarVoz(); uiMedia(); acts.sendPerfil(perfil())
+  if (ensordecido) { ensordecido = false; muteado = false }
+  uiMedia(); enviarPerfil()
 }
 function sincronizar() {
   if (!vozCanal) return
@@ -1421,6 +1449,7 @@ function mostrarStream(stream, id, meta) {
   quitarRemoto(id, t)
   const el = document.createElement(t === 'pantalla' ? 'video' : 'audio')
   el.srcObject = stream; el.autoplay = true; el.playsInline = true
+  el.muted = ensordecido
   if (devOut && el.setSinkId) el.setSinkId(devOut).catch(() => {})
   if (t === 'pantalla') { el.controls = true; $('stage').append(el); $('stage').style.display = 'flex' }
   else { el.hidden = true; el.volume = volumenes[id] ?? 1; document.body.append(el); vigilar(id, stream) }
@@ -1438,7 +1467,21 @@ function quitarRemoto(id, t) {
 }
 function quitarTodosRemotos() { Object.keys(remotos).forEach(id => quitarRemoto(id)) }
 
-$('bMute').onclick = () => { muteado = !muteado; aplicarMic(); uiMedia() }
+$('bMute').onclick = () => {
+  muteado = !muteado
+  if (!muteado && ensordecido) {
+    ensordecido = false
+    aplicarSalidaAudio()
+  }
+  aplicarMic(); uiMedia(); enviarPerfil()
+}
+$('bDeaf').onclick = () => {
+  if (!vozCanal) return
+  ensordecido = !ensordecido
+  if (ensordecido) muteado = true
+  else muteado = false
+  aplicarMic(); aplicarSalidaAudio(); uiMedia(); enviarPerfil()
+}
 const hablar = on => { pttOn = on; aplicarMic() }
 $('bPtt').onpointerdown = () => hablar(true)
 ;['pointerup', 'pointerleave'].forEach(ev => $('bPtt').addEventListener(ev, () => hablar(false)))
@@ -1504,12 +1547,12 @@ async function subirFoto(file) {
     c.getContext('2d').drawImage(bmp, (bmp.width - lado) / 2, (bmp.height - lado) / 2, lado, lado, 0, 0, 96, 96)
     miAv = avOk(c.toDataURL('image/jpeg', 0.8))
     try { localStorage.setItem('rancho-avatar', miAv) } catch {}
-    acts.sendPerfil(perfil()); pintarPeers()
+    enviarPerfil(); pintarPeers()
   } catch { sys('No se pudo usar esa imagen.') }
 }
 $('avf').onchange = e => { subirFoto(e.target.files[0]); e.target.value = '' }
 $('bAv').onclick = () => $('avf').click()
-$('bAvQ').onclick = () => { miAv = ''; try { localStorage.removeItem('rancho-avatar') } catch {} acts.sendPerfil(perfil()); pintarPeers() }
+$('bAvQ').onclick = () => { miAv = ''; try { localStorage.removeItem('rancho-avatar') } catch {} enviarPerfil(); pintarPeers() }
 
 /* ---------- Emojis (nativo instantáneo, sin descargas) ---------- */
 const EMO_CATS = [
@@ -1625,27 +1668,6 @@ $('txt').addEventListener('input', ayudaCmds)
 document.addEventListener('click', e => { if (!$('cmds').contains(e.target) && e.target !== $('txt')) $('cmds').style.display = 'none' })
 document.addEventListener('keydown', e => { if (e.key === 'Escape') $('cmds').style.display = 'none' })
 
-/* ---------- Login: ver clave, auto-generar clave, fuerza ---------- */
-$('verClave').onclick = () => {
-  const ver = $('pwd').type === 'password'
-  $('pwd').type = ver ? 'text' : 'password'; setIco($('verClave'), ver ? 'eyeoff' : 'eye', ver ? 'Ocultar clave' : 'Mostrar clave')
-}
-function fuerza() {
-  const n = $('pwd').value.length, f = $('fuerza')
-  f.className = 'dim'; f.textContent = ''
-  if (!n) return
-  if (n < 8) { f.textContent = 'Clave corta: cualquiera podría adivinarla.'; f.className = 'dim mal' }
-  else if (n < 12) f.textContent = 'Clave aceptable.'
-  else { f.textContent = 'Clave buena.'; f.className = 'dim bien' }
-}
-$('pwd').addEventListener('input', fuerza)
-;[['nick', 'eNick'], ['pwd', 'ePwd'], ['invCode', 'eInv']].forEach(([c, e]) => $(c).addEventListener('input', () => { $(e).textContent = ''; $('eGen').textContent = '' }))
-$('genClave').onclick = () => {
-  const abc = 'abcdefghjkmnpqrstuvwxyz23456789', r = crypto.getRandomValues(new Uint8Array(16))
-  const c = [...r].map(x => abc[x % abc.length]).join('').replace(/(.{4})(?=.)/g, '$1-')
-  $('pwd').value = c; $('pwd').type = 'text'; setIco($('verClave'), 'eyeoff', 'Ocultar clave'); fuerza()
-}
-
 /* ---------- Celular: menú lateral, teclado, pantalla encendida ---------- */
 const tactil = matchMedia('(pointer:coarse)').matches
 const abrirMenu = v => $('app').classList.toggle('menu-abierto', v)
@@ -1653,6 +1675,7 @@ function cerrarMenu() { abrirMenu(false) }
 $('bMenu').onclick = () => abrirMenu(!$('app').classList.contains('menu-abierto'))
 $('scrim').onclick = cerrarMenu
 $('mMute').onclick = () => $('bMute').click()
+$('mDeaf').onclick = () => $('bDeaf').click()
 $('mColgar').onclick = () => salirVoz()
 let toque = null
 document.addEventListener('touchstart', e => { const t = e.touches[0]; toque = { x: t.clientX, y: t.clientY } }, { passive: true })
@@ -1675,7 +1698,6 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && vo
 if (!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia)) $('bScr').hidden = true
 
 /* ---------- Iconos iniciales ---------- */
-setIco($('verClave'), 'eye', 'Mostrar clave')
 setIco($('bVerCod'), 'eye', 'Mostrar código de sala')
 setIco($('bHist'), 'history', 'Historial de cambios')
 setIco($('bMenu'), 'menu', 'Menú')
