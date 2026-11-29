@@ -43,15 +43,16 @@ textarea{resize:none;display:block;max-height:140px;overflow-y:hidden}
 .err{color:#ff8a76;font-size:12px}
 .err:empty{display:none}
 .grande{padding:13px;font-size:16px;font-weight:700;border-radius:10px;width:100%}
-#drawer{display:contents}
 #scrim,#bMenu,#mMute,#mDeaf,#mColgar{display:none}
 h1{margin:0 0 4px;font-size:26px}
 .dim{color:var(--dim);font-size:13px}
 
-/* Grilla principal con corte vertical limpio */
-#app{display:none;height:100%;grid-template-columns:clamp(300px,25vw,354px) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+/* Dos columnas independientes: izquierda (canales + voz/perfil) y derecha (chat + barra de envío) */
+#app{display:none;height:100%;grid-template-columns:clamp(300px,25vw,354px) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+#drawer{grid-column:1;grid-row:1;display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden;background:var(--panel);border-right:1px solid var(--line)}
+#col-der{grid-column:2;grid-row:1;display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden;background:var(--bg)}
 [hidden]{display:none!important}
-aside{grid-column:1;grid-row:1;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;overflow:hidden}
+aside{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
 #sidescroll{flex:1;min-height:0;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:6px}
 .ico{display:grid;place-items:center;width:34px;height:34px;padding:0;border-radius:8px;background:transparent;border:1px solid transparent;color:var(--dim);flex:none}
 .ico:hover:not(:disabled){background:#383d36;color:var(--txt);border-color:transparent}
@@ -59,7 +60,7 @@ aside{grid-column:1;grid-row:1;background:var(--panel);border-right:1px solid va
 .ico.on{background:var(--acc);color:#1b1d1a}
 
 /* Panel inferior izquierdo */
-#panel{grid-column:1;grid-row:2;background:#1a1c19;border-top:1px solid var(--line);border-right:1px solid var(--line);padding:12px 10px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;min-width:0}
+#panel{flex:none;background:#1a1c19;border-top:1px solid var(--line);padding:12px 10px;display:flex;flex-direction:column;gap:8px;min-width:0}
 #vbox{border-bottom:1px solid var(--line);padding-bottom:8px;display:flex;flex-direction:column;gap:8px}
 .vinfo{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .vinfo b{color:var(--ok);font-size:14px}
@@ -75,8 +76,8 @@ aside{grid-column:1;grid-row:1;background:var(--panel);border-right:1px solid va
 #meico{display:flex;align-items:center;gap:2px;flex:none}
 #meico .ico{width:31px;height:31px}
 
-/* Panel inferior derecho */
-#bottom{grid-column:2;grid-row:2;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px;display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
+/* Panel inferior derecho (barra de envío independiente) */
+#bottom{flex:none;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px;display:flex;flex-direction:column;min-width:0}
 #send{position:relative;display:flex;align-items:center;width:100%}
 .input-box{display:flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:0 10px 0 12px;width:100%;min-height:58px}
 .input-box:focus-within{border-color:var(--acc)}
@@ -104,7 +105,7 @@ aside h2{font-size:13px;color:var(--dim);margin:8px 0 2px;font-weight:600}
 .vp .vp-nom{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:165px}
 .vp input[type=range]{flex-basis:100%;padding:0;border:0;background:none;accent-color:var(--acc)}
 #add{width:100%;margin-top:4px}
-main{grid-column:2;grid-row:1;display:flex;flex-direction:column;min-width:0;min-height:0}
+main{flex:1;min-height:0;display:flex;flex-direction:column;min-width:0}
 #bar{padding:8px 14px;border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 #bar b#title{margin-right:auto}
 .conn-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:12px;color:var(--dim);flex:none}
@@ -196,10 +197,10 @@ dialog .fila{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;justify-content:fl
 .hist-tit{font-weight:700;font-size:14px;overflow-wrap:anywhere}
 .hist-det{margin:0;white-space:pre-wrap;font-size:13px;color:var(--dim);overflow-wrap:anywhere}
 @media(max-width:760px){
-#app{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
-main{grid-column:1;grid-row:1}
-#bottom{grid-column:1;grid-row:2;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
-#drawer{display:flex;flex-direction:column;position:fixed;top:0;bottom:0;left:0;width:min(88vw,340px);z-index:40;background:var(--panel);transform:translateX(-105%);transition:transform .22s ease;box-shadow:8px 0 30px #000a;padding-top:env(safe-area-inset-top)}
+#app{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+#col-der{grid-column:1;grid-row:1}
+#bottom{padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+#drawer{grid-column:auto;grid-row:auto;position:fixed;top:0;bottom:0;left:0;width:min(88vw,340px);z-index:40;background:var(--panel);border-right:0;transform:translateX(-105%);transition:transform .22s ease;box-shadow:8px 0 30px #000a;padding-top:env(safe-area-inset-top)}
 #app.menu-abierto #drawer{transform:none}
 #scrim{display:block;position:fixed;inset:0;z-index:30;background:#0009;opacity:0;pointer-events:none;transition:opacity .22s}
 #app.menu-abierto #scrim{opacity:1;pointer-events:auto}
@@ -255,88 +256,90 @@ select,input{font-size:16px}
 
 <div id="app">
   <div id="drawer">
-  <aside id="side">
-    <div id="sidescroll">
-      <h2>Canales de texto</h2>
-      <div id="chs"></div>
-      <button id="add">+ Crear canal</button>
-      <h2>Canales de voz</h2>
-      <div id="vz"></div>
-    </div>
-  </aside>
-  <div id="panel">
-    <div id="vbox" hidden>
-      <div class="vinfo"><div><b>Voz conectada</b><div class="dim" id="vsala"></div></div><button id="bColgar" class="ico red"></button></div>
-      <div class="fila-ico">
-        <button id="bScr" class="ico"></button>
-        <button id="bPtt" class="ico" hidden></button>
-        <select id="scrCalVivo" class="scr-modo" hidden title="Calidad de pantalla en vivo" aria-label="Calidad de pantalla en vivo">
-          <option value="fluidez">720p · 60 fps</option>
-          <option value="media">720p · 30 fps</option>
-          <option value="nitidez">1080p · 30 fps</option>
-        </select>
+    <aside id="side">
+      <div id="sidescroll">
+        <h2>Canales de texto</h2>
+        <div id="chs"></div>
+        <button id="add">+ Crear canal</button>
+        <h2>Canales de voz</h2>
+        <div id="vz"></div>
       </div>
-    </div>
-    <div id="me">
-      <div id="mehead">
-        <div id="meav"></div>
-        <div class="mewrap">
-          <div class="meinfo" id="menom"></div>
-          <span class="st-badges" id="meSt"></span>
+    </aside>
+    <div id="panel">
+      <div id="vbox" hidden>
+        <div class="vinfo"><div><b>Voz conectada</b><div class="dim" id="vsala"></div></div><button id="bColgar" class="ico red"></button></div>
+        <div class="fila-ico">
+          <button id="bScr" class="ico"></button>
+          <button id="bPtt" class="ico" hidden></button>
+          <select id="scrCalVivo" class="scr-modo" hidden title="Calidad de pantalla en vivo" aria-label="Calidad de pantalla en vivo">
+            <option value="fluidez">720p · 60 fps</option>
+            <option value="media">720p · 30 fps</option>
+            <option value="nitidez">1080p · 30 fps</option>
+          </select>
         </div>
       </div>
-      <div id="meico">
-        <button id="bMute" class="ico" disabled></button>
-        <button id="bDeaf" class="ico" disabled></button>
-        <button id="ajus" class="ico"></button>
-        <button id="salir" class="ico"></button>
+      <div id="me">
+        <div id="mehead">
+          <div id="meav"></div>
+          <div class="mewrap">
+            <div class="meinfo" id="menom"></div>
+            <span class="st-badges" id="meSt"></span>
+          </div>
+        </div>
+        <div id="meico">
+          <button id="bMute" class="ico" disabled></button>
+          <button id="bDeaf" class="ico" disabled></button>
+          <button id="ajus" class="ico"></button>
+          <button id="salir" class="ico"></button>
+        </div>
       </div>
     </div>
-  </div>
   </div>
   <div id="scrim"></div>
-  <main>
-    <div id="bar">
-      <button id="bMenu" class="ico" type="button"></button>
-      <b id="title"></b>
-      <span id="connEst" class="conn-pill" role="status" aria-live="polite">Buscando pares…</span>
-      <div class="inv-box" title="Código de invitación de esta sala">
-        <span class="inv-lbl dim">Código:</span>
-        <code id="codVal">••••••••••</code>
-        <button id="bVerCod" class="ico" type="button"></button>
-        <button id="bCopiarCod" type="button">Copiar</button>
+  <div id="col-der">
+    <main>
+      <div id="bar">
+        <button id="bMenu" class="ico" type="button"></button>
+        <b id="title"></b>
+        <span id="connEst" class="conn-pill" role="status" aria-live="polite">Buscando pares…</span>
+        <div class="inv-box" title="Código de invitación de esta sala">
+          <span class="inv-lbl dim">Código:</span>
+          <code id="codVal">••••••••••</code>
+          <button id="bVerCod" class="ico" type="button"></button>
+          <button id="bCopiarCod" type="button">Copiar</button>
+        </div>
+        <button id="bHist" class="ico" type="button"></button>
+        <button id="mMute" class="ico" type="button" hidden></button>
+        <button id="mDeaf" class="ico" type="button" hidden></button>
+        <button id="mColgar" class="ico red" type="button" hidden></button>
       </div>
-      <button id="bHist" class="ico" type="button"></button>
-      <button id="mMute" class="ico" type="button" hidden></button>
-      <button id="mDeaf" class="ico" type="button" hidden></button>
-      <button id="mColgar" class="ico red" type="button" hidden></button>
-    </div>
-    <div id="xfers"></div>
-    <div id="msgwrap">
-      <div id="msgs" aria-live="polite">
-        <div id="stage" class="stage-card"></div>
+      <div id="xfers"></div>
+      <div id="msgwrap">
+        <div id="msgs" aria-live="polite">
+          <div id="stage" class="stage-card"></div>
+        </div>
+        <button id="down">↓ Ir al final</button>
       </div>
-      <button id="down">↓ Ir al final</button>
-    </div>
-  </main>
-  <div id="bottom">
-    <div id="reply"><img id="replyThumb" alt="" hidden><span id="replyTxt"></span><button id="replyX" aria-label="Cancelar respuesta">✕</button></div>
-    <div id="busq"><span id="busqTxt"></span><button id="bPegar" type="button">Pegar y enviar enlace</button><button id="busqX" type="button" aria-label="Cerrar">✕</button></div>
-    <div id="send">
-      <div class="input-box">
-        <button id="bFile" type="button" class="ico"></button>
-        <input type="file" id="file" hidden>
-        <textarea id="txt" rows="1" placeholder="Enviar mensaje..." aria-label="Mensaje" autocomplete="off"></textarea>
-        <button id="bEmo" type="button" aria-label="Emojis" title="Emojis">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>
-          </svg>
-        </button>
-        <button id="bGif" type="button" aria-label="Buscar GIFs en GIFER" title="GIFER">GIF</button>
-        <button class="on" id="bSend">Enviar</button>
+    </main>
+    <div id="bottom">
+      <div id="reply"><img id="replyThumb" alt="" hidden><span id="replyTxt"></span><button id="replyX" aria-label="Cancelar respuesta">✕</button></div>
+      <div id="busq"><span id="busqTxt"></span><button id="bPegar" type="button">Pegar y enviar enlace</button><button id="busqX" type="button" aria-label="Cerrar">✕</button></div>
+      <div id="send">
+        <div class="input-box">
+          <button id="bFile" type="button" class="ico"></button>
+          <input type="file" id="file" hidden>
+          <textarea id="txt" rows="1" placeholder="Enviar mensaje..." aria-label="Mensaje" autocomplete="off"></textarea>
+          <button id="bEmo" type="button" aria-label="Emojis" title="Emojis">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>
+            </svg>
+          </button>
+          <button id="bGif" type="button" aria-label="Buscar GIFs en GIFER" title="GIFER">GIF</button>
+          <button class="on" id="bSend">Enviar</button>
+        </div>
+        <div id="emo"></div>
+        <div id="cmds"></div>
       </div>
-      <div id="emo"></div>
-      <div id="cmds"></div>
     </div>
   </div>
 </div>
@@ -1183,8 +1186,8 @@ function entrar(c) {
   canal = c; noLeidos.delete(c); ultimoDia = ''
   $('title').textContent = '# ' + c
   const st = $('stage')
-  if (st) { st.remove(); $('msgs').replaceChildren($('stage')) }
-  else $('msgs').innerHTML = ''
+  $('msgs').innerHTML = ''
+  if (st) $('msgs').append(st)
   nuevos = 0; botonBajar()
   pintarCanales(); pintarPeers()
   enviarPerfil()
