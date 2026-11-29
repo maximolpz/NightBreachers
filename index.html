@@ -107,6 +107,10 @@ aside h2{font-size:13px;color:var(--dim);margin:8px 0 2px;font-weight:600}
 main{grid-column:2;grid-row:1;display:flex;flex-direction:column;min-width:0;min-height:0}
 #bar{padding:8px 14px;border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 #bar b#title{margin-right:auto}
+.conn-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:12px;color:var(--dim);flex:none}
+.conn-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.conn-pill.ok{color:var(--ok)}
+.conn-pill.ok::before{background:var(--ok)}
 .inv-box{display:inline-flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:3px 6px 3px 10px;font-size:13px;flex:none}
 .inv-box code{font:700 13px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:var(--acc)}
 .inv-box .ico{width:28px;height:28px;border-radius:6px}
@@ -117,8 +121,8 @@ main{grid-column:2;grid-row:1;display:flex;flex-direction:column;min-width:0;min
 .xf button{padding:3px 9px;font-size:12px}
 .bar{flex:1;min-width:90px;height:6px;background:var(--panel2);border-radius:3px}
 .bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:3px}
-#stage{display:none;gap:8px;padding:8px;background:#000;flex-wrap:wrap;max-height:45%;overflow:auto}
-#stage video{max-width:100%;max-height:260px;background:#111;border-radius:6px}
+.stage-card{display:none;flex-direction:column;gap:6px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);max-width:min(720px,100%)}
+.stage-card video{display:block;max-width:100%;max-height:360px;background:#111;border-radius:6px}
 #msgwrap{position:relative;flex:1;min-height:0;display:flex}
 #msgs{flex:1;min-height:0;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
 #down{display:none;position:absolute;right:18px;bottom:12px;border-radius:999px;background:var(--acc);color:#1b1d1a;border-color:var(--acc);box-shadow:0 2px 10px #0008}
@@ -203,6 +207,7 @@ aside{flex:1;border-right:0}
 #panel{border-right:0;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
 #bar{flex-wrap:nowrap;gap:6px;padding:calc(6px + env(safe-area-inset-top)) 8px 6px}
 #bar b#title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px}
+.conn-pill{padding:3px 7px;font-size:11px}
 .inv-lbl{display:none}
 #bMenu{display:grid}
 #mMute:not([hidden]),#mDeaf:not([hidden]),#mColgar:not([hidden]){display:grid}
@@ -294,6 +299,7 @@ select,input{font-size:16px}
     <div id="bar">
       <button id="bMenu" class="ico" type="button"></button>
       <b id="title"></b>
+      <span id="connEst" class="conn-pill" role="status" aria-live="polite">Buscando pares…</span>
       <div class="inv-box" title="Código de invitación de esta sala">
         <span class="inv-lbl dim">Código:</span>
         <code id="codVal">••••••••••</code>
@@ -306,9 +312,10 @@ select,input{font-size:16px}
       <button id="mColgar" class="ico red" type="button" hidden></button>
     </div>
     <div id="xfers"></div>
-    <div id="stage"></div>
     <div id="msgwrap">
-      <div id="msgs" aria-live="polite"></div>
+      <div id="msgs" aria-live="polite">
+        <div id="stage" class="stage-card"></div>
+      </div>
       <button id="down">↓ Ir al final</button>
     </div>
   </main>
@@ -413,6 +420,26 @@ const color = n => { let h = 0; for (const ch of String(n)) h = (h * 31 + ch.cha
 const idLimpio = s => String(s || '').replace(/[^\w-]/g, '').slice(0, 24)
 const hue = n => { let h = 0; for (const ch of String(n)) h = (h * 31 + ch.charCodeAt(0)) % 360; return h }
 const colorBg = n => 'hsl(' + hue(n) + ' 45% 38%)'
+
+/* ---------- Estado de conexión P2P ---------- */
+function actualizarEstadoConexion() {
+  const pill = $('connEst')
+  if (!pill) return
+  if (!navigator.onLine) {
+    pill.textContent = 'Sin red'
+    pill.className = 'conn-pill'
+    return
+  }
+  const nombres = Object.values(peers).map(p => p && p.nick && p.nick !== 'alguien' ? p.nick : null).filter(Boolean)
+  const totalPares = Object.keys(peers).length
+  if (totalPares > 0) {
+    pill.textContent = 'Conectado (' + (nombres.length ? nombres.join(', ') : totalPares) + ')'
+    pill.className = 'conn-pill ok'
+  } else {
+    pill.textContent = 'Buscando pares…'
+    pill.className = 'conn-pill'
+  }
+}
 
 /* ---------- Código único de sala sin guiones (10 caracteres) ---------- */
 function generarCodigoSala() {
@@ -695,7 +722,7 @@ $('f').onsubmit = async e => {
     estado = { general: { ts: 0, del: false } }; canales = ['general']; noLeidos = new Set(); historial = { general: [] }
     $('invCode').value = ''
     $('login').style.display = 'none'; $('app').style.display = 'grid'
-    pintarCodigoSala(); iniciarSala(); pintarCanales(); pintarVoz(); uiMedia(); entrar('general')
+    pintarCodigoSala(); actualizarEstadoConexion(); iniciarSala(); pintarCanales(); pintarVoz(); uiMedia(); entrar('general')
   } catch (err) {
     console.error(err)
     try { if (room) room.leave() } catch {}
@@ -1018,16 +1045,17 @@ function pintarMe() {
   $('meSt').replaceChildren(crearBadgesEstado(muteado, ensordecido))
 }
 function pintarPeers() {
-  pintarMe(); pintarVoz()
+  pintarMe(); pintarVoz(); actualizarEstadoConexion()
 }
 setInterval(() => {
   const pcs = room && room.getPeers ? room.getPeers() : {}, malos = []
   Object.entries(pcs).forEach(([id, pc]) => { if (pc.connectionState === 'failed') malos.push((peers[id] && peers[id].nick) || 'alguien') })
   const cambio = malos.join() !== fallos.join(); fallos = malos
   if (cambio && malos.length) sys('No se pudo conectar con ' + malos.join(', ') + '. Probá recargar la página.')
+  actualizarEstadoConexion()
 }, 3000)
-window.addEventListener('offline', () => sys('Sin internet. Se reconecta solo cuando vuelva.'))
-window.addEventListener('online', () => { sys('Volvió internet, reconectando…'); setTimeout(() => location.reload(), 1500) })
+window.addEventListener('offline', () => { actualizarEstadoConexion(); sys('Sin internet. Se reconecta solo cuando vuelva.') })
+window.addEventListener('online', () => { actualizarEstadoConexion(); sys('Volvió internet, reconectando…'); setTimeout(() => location.reload(), 1500) })
 
 function pintarVoz() {
   const v = $('vz'); v.innerHTML = ''
@@ -1075,7 +1103,9 @@ function iniciarSala() {
     sendPerfil(perfil(), id); sendCan({ t: 'estado', e: estado }, id); pintarPeers()
   })
   room.onPeerLeave(id => {
+    const quien = (peers[id] && peers[id].nick && peers[id].nick !== 'alguien') ? peers[id].nick : ''
     delete peers[id]; quitarRemoto(id)
+    if (quien) sys(quien + ' salió de la sala.')
     ;[...enviados].filter(k => k.endsWith(id)).forEach(k => enviados.delete(k))
     Object.keys(rx).filter(k => k.startsWith(id)).forEach(k => { const r = rx[k]; delete rx[k]; r.cancel = true; if (r.w) r.w.abort().catch(() => {}); if (r.ui) r.ui.fin() })
     Object.values(envios).forEach(e => {
@@ -1085,12 +1115,14 @@ function iniciarSala() {
     pintarPeers(); pintarVoz()
   })
   onPerfil((p, id) => {
+    const eraDesconocido = !peers[id] || peers[id].nick === 'alguien'
     const n = String(p.nick).slice(0, 20), c = limpio(String(p.canal || 'general')) || 'general'
     if (!avisados.has(n) && (n === nick || Object.entries(peers).some(([k, q]) => k !== id && q.nick === n))) {
       avisados.add(n); sys('Hay más de una persona con el apodo "' + n + '".')
     }
     const av = avOk(p.av)
     peers[id] = { nick: n, canal: c, voz: SALAS_VOZ.includes(p.voz) ? p.voz : null, av, mute: !!p.mute, deaf: !!p.deaf }
+    if (eraDesconocido && n && n !== 'alguien') sys(n + ' se conectó a la sala.')
     if (av) avatares[n] = av; else delete avatares[n]
     if (peers[id].voz !== vozCanal) quitarRemoto(id)
     pintarPeers(); pintarVoz(); sincronizar()
@@ -1149,7 +1181,11 @@ function recibir(rec, pid) {
 function entrar(c) {
   cerrarMenu()
   canal = c; noLeidos.delete(c); ultimoDia = ''
-  $('title').textContent = '# ' + c; $('msgs').innerHTML = ''; nuevos = 0; botonBajar()
+  $('title').textContent = '# ' + c
+  const st = $('stage')
+  if (st) { st.remove(); $('msgs').replaceChildren($('stage')) }
+  else $('msgs').innerHTML = ''
+  nuevos = 0; botonBajar()
   pintarCanales(); pintarPeers()
   enviarPerfil()
   ;(historial[c] || []).forEach(pintarMsg)
@@ -1451,7 +1487,15 @@ function mostrarStream(stream, id, meta) {
   el.srcObject = stream; el.autoplay = true; el.playsInline = true
   el.muted = ensordecido
   if (devOut && el.setSinkId) el.setSinkId(devOut).catch(() => {})
-  if (t === 'pantalla') { el.controls = true; $('stage').append(el); $('stage').style.display = 'flex' }
+  if (t === 'pantalla') {
+    const quien = (peers[id] && peers[id].nick) || 'alguien'
+    const cab = document.createElement('div'); cab.className = 'dim'; cab.textContent = 'Pantalla compartida por ' + quien + ' (' + meta.v + ')'
+    el.controls = true
+    $('stage').innerHTML = ''
+    $('stage').append(cab, el)
+    $('stage').style.display = 'flex'
+    if (cercaFinal()) bajar()
+  }
   else { el.hidden = true; el.volume = volumenes[id] ?? 1; document.body.append(el); vigilar(id, stream) }
   if (el.play) el.play().catch(() => sys('Tocá la pantalla para activar el audio.'))
   remotos[id] = remotos[id] || {}; remotos[id][t] = el
@@ -1462,7 +1506,7 @@ function quitarRemoto(id, t) {
   const ks = t ? [t] : Object.keys(r)
   ks.forEach(k => { if (r[k]) { r[k].remove(); delete r[k] } })
   if (!t || t === 'voz') quitarVigia(id)
-  if (!$('stage').children.length) $('stage').style.display = 'none'
+  if (!$('stage').querySelector('video')) { $('stage').innerHTML = ''; $('stage').style.display = 'none' }
   pintarPeers()
 }
 function quitarTodosRemotos() { Object.keys(remotos).forEach(id => quitarRemoto(id)) }
