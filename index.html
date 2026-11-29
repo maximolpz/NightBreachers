@@ -93,7 +93,7 @@ aside{grid-column:1;grid-row:1;background:var(--panel);border-right:1px solid va
 #bEmo:hover,#bGif:hover{background:#383d36;color:var(--acc)}
 #bSend{padding:6px 14px;font-size:14px;font-weight:600;flex:none}
 
-.chk{display:flex;align-items:center;gap:8px;margin:4px 0}
+.chk{display:flex;align-items:center;gap:8px;margin:10px 0}
 .chk input{width:auto;accent-color:var(--acc)}
 aside h2{font-size:13px;color:var(--dim);margin:8px 0 2px;font-weight:600}
 .row{display:flex;gap:2px}
@@ -162,9 +162,6 @@ main{grid-column:2;grid-row:1;display:flex;flex-direction:column;min-width:0;min
 .emo-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;padding:8px;max-height:230px;overflow-y:auto}
 .emo-grid button{border:0;background:transparent;padding:4px;font-size:21px;line-height:1.2;border-radius:6px}
 .emo-grid button:hover{background:#383d36;transform:scale(1.12)}
-.peer{display:flex;align-items:center;gap:8px;font-size:14px;padding:2px 0}
-.peer span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.peer small{color:var(--dim);margin-left:auto;white-space:nowrap}
 .av{position:relative;width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;font-size:15px;color:#fff;background-size:cover;background-position:center;margin:4px}
 .av.sm{width:26px;height:26px;font-size:12px;margin:3px}
 .av::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid transparent;pointer-events:none}
@@ -243,7 +240,6 @@ select,input{font-size:16px}
       <input id="invCode" maxlength="20" placeholder="Dejalo vacío para crear sala nueva" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go">
       <small class="err" id="eInv" role="alert"></small>
     </div>
-    <label class="chk"><input type="checkbox" id="recordar"> Recordar pass en este navegador</label>
     <button class="on grande" type="submit" id="bEntrar">Ingresar</button>
     <p class="err" id="eGen" role="alert"></p>
   </form>
@@ -258,8 +254,6 @@ select,input{font-size:16px}
       <button id="add">+ Crear canal</button>
       <h2>Canales de voz</h2>
       <div id="vz"></div>
-      <h2>Conectados</h2>
-      <div id="plist"></div>
     </div>
   </aside>
   <div id="panel">
@@ -489,7 +483,7 @@ function tocarMem(id, autor, cambio) {
 try {
   $('nick').value = localStorage.getItem('rancho-nick') || ''
   const pGuardada = localStorage.getItem('rancho-pwd-guardada') || ''
-  if (pGuardada) { $('pwd').value = pGuardada; $('recordar').checked = true }
+  if (pGuardada) $('pwd').value = pGuardada
   localStorage.removeItem('rancho-sala')
   localStorage.removeItem('rancho-turn')
 } catch {}
@@ -509,7 +503,7 @@ $('f').onsubmit = async e => {
   const codIngresado = normalizarCodigo($('invCode').value)
   let primero = null
   if (ap.length < 2) { $('eNick').textContent = 'Poné un usuario de al menos 2 letras.'; primero = primero || $('nick') }
-  if (!clave) { $('ePwd').textContent = 'Poné la clave de la sala.'; primero = primero || $('pwd') }
+  if (!clave) { $('ePwd').textContent = 'Poné la pass de la sala.'; primero = primero || $('pwd') }
   if ($('invCode').value.trim() && codIngresado.length < 4) { $('eInv').textContent = 'El código de invitación es muy corto.'; primero = primero || $('invCode') }
   if (primero) { primero.focus(); return }
   if (!joinRoom) { $('eGen').textContent = errMotor; return }
@@ -519,7 +513,7 @@ $('f').onsubmit = async e => {
   const bt = $('bEntrar'); bt.disabled = true; bt.textContent = 'Conectando…'
   try {
     localStorage.setItem('rancho-nick', nick)
-    if ($('recordar').checked) localStorage.setItem('rancho-pwd-guardada', clave); else localStorage.removeItem('rancho-pwd-guardada')
+    localStorage.setItem('rancho-pwd-guardada', clave)
   } catch {}
   try {
     cfg = {
@@ -532,7 +526,6 @@ $('f').onsubmit = async e => {
     $('invCode').value = ''
     $('login').style.display = 'none'; $('app').style.display = 'grid'
     pintarCodigoSala(); iniciarSala(); pintarCanales(); pintarVoz(); uiMedia(); entrar('general')
-    setTimeout(() => { if (!Object.keys(peers).length) sys('Todavía no se conectó nadie. Compartí el código de arriba a la derecha junto con la pass.') }, 30000)
   } catch (err) {
     console.error(err)
     try { if (room) room.leave() } catch {}
@@ -846,7 +839,7 @@ function pintarMsg(rec) {
   add(cls, rec.who, w, rec)
 }
 
-/* ---------- Conectados y avisos de conexión ---------- */
+/* ---------- Perfil, voz y avisos de conexión ---------- */
 let fallos = []
 function pintarMe() {
   const m = $('meav'); m.innerHTML = ''
@@ -854,14 +847,6 @@ function pintarMe() {
   $('menom').textContent = nick
 }
 function pintarPeers() {
-  const l = $('plist'); l.innerHTML = ''
-  Object.entries(peers).forEach(([id, p]) => {
-    const d = document.createElement('div'); d.className = 'peer'
-    const s = document.createElement('span'); s.textContent = p.nick || 'alguien'; d.append(avatar(p.nick || 'alguien', id, null, 'sm'), s)
-    const extra = p.voz ? '🔊 ' + p.voz : p.canal ? '#' + p.canal : ''
-    if (extra) { const e = document.createElement('small'); e.textContent = extra; d.append(e) }
-    l.append(d)
-  })
   pintarMe(); pintarVoz()
 }
 setInterval(() => {
@@ -1356,11 +1341,10 @@ function fuerza() {
 }
 $('pwd').addEventListener('input', fuerza)
 ;[['nick', 'eNick'], ['pwd', 'ePwd'], ['invCode', 'eInv']].forEach(([c, e]) => $(c).addEventListener('input', () => { $(e).textContent = ''; $('eGen').textContent = '' }))
-$('genClave').onclick = async () => {
+$('genClave').onclick = () => {
   const abc = 'abcdefghjkmnpqrstuvwxyz23456789', r = crypto.getRandomValues(new Uint8Array(16))
   const c = [...r].map(x => abc[x % abc.length]).join('').replace(/(.{4})(?=.)/g, '$1-')
   $('pwd').value = c; $('pwd').type = 'text'; setIco($('verClave'), 'eyeoff', 'Ocultar clave'); fuerza()
-  try { await navigator.clipboard.writeText(c); $('fuerza').textContent += ' Copiada.' } catch {}
 }
 
 /* ---------- Celular: menú lateral, teclado, pantalla encendida ---------- */
