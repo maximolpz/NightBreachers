@@ -71,7 +71,8 @@ aside{grid-column:1;grid-row:1;background:var(--panel);border-right:1px solid va
 #vbox{border-bottom:1px solid var(--line);padding-bottom:8px;display:flex;flex-direction:column;gap:8px}
 .vinfo{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .vinfo b{color:var(--ok);font-size:14px}
-.fila-ico{display:flex;gap:6px}
+.fila-ico{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.scr-modo{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:12px;color:var(--txt);max-width:100%}
 #me{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 8px;height:58px}
 #mehead{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
 #meav .av{width:42px;height:42px;font-size:18px;margin:0;cursor:pointer}
@@ -114,9 +115,10 @@ main{grid-column:2;grid-row:1;display:flex;flex-direction:column;min-width:0;min
 .inv-box .ico{width:28px;height:28px;border-radius:6px}
 #bCopiarCod{padding:4px 9px;font-size:12px;font-weight:600;border-radius:6px}
 #xfers{display:none;border-bottom:1px solid var(--line);background:var(--panel)}
-.xf{display:flex;align-items:center;gap:8px;padding:6px 14px;font-size:13px}
+.xf{display:flex;align-items:center;gap:8px;padding:6px 14px;font-size:13px;flex-wrap:wrap}
 .xf span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:45%}
-.bar{flex:1;height:6px;background:var(--panel2);border-radius:3px}
+.xf button{padding:3px 9px;font-size:12px}
+.bar{flex:1;min-width:90px;height:6px;background:var(--panel2);border-radius:3px}
 .bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:3px}
 #stage{display:none;gap:8px;padding:8px;background:#000;flex-wrap:wrap;max-height:45%;overflow:auto}
 #stage video{max-width:100%;max-height:260px;background:#111;border-radius:6px}
@@ -176,9 +178,22 @@ main{grid-column:2;grid-row:1;display:flex;flex-direction:column;min-width:0;min
 .code code.hljs{background:none;padding:0}
 body.drag #msgs{outline:2px dashed var(--acc);outline-offset:-8px}
 dialog{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:16px;width:min(440px,94vw)}
+dialog#histd{width:min(580px,94vw)}
 dialog::backdrop{background:#000a}
 dialog label{display:grid;gap:4px;margin:10px 0}
-dialog .fila{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+dialog .fila{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;justify-content:flex-end}
+.prev-box{display:grid;gap:8px;margin:10px 0;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.prev-box img,.prev-box video{display:block;max-width:100%;max-height:220px;border-radius:6px;margin:0 auto}
+.prev-meta{font-size:13px;color:var(--dim);overflow-wrap:anywhere}
+.hist-body{max-height:62vh;overflow-y:auto;margin:12px 0;display:grid;gap:14px;padding-right:4px}
+.hist-dia{display:grid;gap:8px}
+.hist-dia-tit{position:sticky;top:0;z-index:1;background:var(--panel);padding:4px 0;border-bottom:1px solid var(--line);font-size:13px;font-weight:700;color:var(--acc)}
+.hist-item{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:grid;gap:4px}
+.hist-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--dim)}
+.hist-top a{color:var(--acc);text-decoration:none}
+.hist-top a:hover{text-decoration:underline}
+.hist-tit{font-weight:700;font-size:14px;overflow-wrap:anywhere}
+.hist-det{margin:0;white-space:pre-wrap;font-size:13px;color:var(--dim);overflow-wrap:anywhere}
 @media(max-width:760px){
 #app{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
 main{grid-column:1;grid-row:1}
@@ -259,7 +274,15 @@ select,input{font-size:16px}
   <div id="panel">
     <div id="vbox" hidden>
       <div class="vinfo"><div><b>Voz conectada</b><div class="dim" id="vsala"></div></div><button id="bColgar" class="ico red"></button></div>
-      <div class="fila-ico"><button id="bScr" class="ico"></button><button id="bPtt" class="ico" hidden></button></div>
+      <div class="fila-ico">
+        <button id="bScr" class="ico"></button>
+        <button id="bPtt" class="ico" hidden></button>
+        <select id="scrCalVivo" class="scr-modo" hidden title="Calidad de pantalla en vivo" aria-label="Calidad de pantalla en vivo">
+          <option value="fluidez">720p · 60 fps</option>
+          <option value="media">720p · 30 fps</option>
+          <option value="nitidez">1080p · 30 fps</option>
+        </select>
+      </div>
     </div>
     <div id="me">
       <div id="mehead">
@@ -281,10 +304,11 @@ select,input{font-size:16px}
       <b id="title"></b>
       <div class="inv-box" title="Código de invitación de esta sala">
         <span class="inv-lbl dim">Código:</span>
-        <code id="codVal">••••-•••</code>
+        <code id="codVal">•••••••</code>
         <button id="bVerCod" class="ico" type="button"></button>
         <button id="bCopiarCod" type="button">Copiar</button>
       </div>
+      <button id="bHist" class="ico" type="button"></button>
       <button id="mMute" class="ico" type="button" hidden></button>
       <button id="mColgar" class="ico red" type="button" hidden></button>
     </div>
@@ -317,6 +341,26 @@ select,input{font-size:16px}
   </div>
 </div>
 
+<dialog id="histd">
+  <h2 style="margin:0">Historial de cambios</h2>
+  <p class="dim" style="margin:4px 0 0">Commits del repositorio maximolpz/NightBreachers ordenados por fecha.</p>
+  <div class="hist-body" id="histBody"></div>
+  <div class="fila">
+    <button id="bHistRefrescar" type="button">Actualizar</button>
+    <form method="dialog" style="margin:0"><button class="on">Cerrar</button></form>
+  </div>
+</dialog>
+
+<dialog id="prevd">
+  <h2 style="margin:0">Vista previa antes de enviar</h2>
+  <div class="prev-box" id="prevBox"></div>
+  <p class="prev-meta" id="prevMeta"></p>
+  <div class="fila">
+    <button id="bPrevCancelar" type="button">Cancelar</button>
+    <button id="bPrevEnviar" type="button" class="on">Enviar archivo</button>
+  </div>
+</dialog>
+
 <dialog id="cfgd">
   <h2 style="margin:0">Ajustes</h2>
   <label>Micrófono<select id="selMic"></select></label>
@@ -324,9 +368,14 @@ select,input{font-size:16px}
   <label>Calidad al compartir pantalla
     <select id="selCal">
       <option value="media">Media (720p, 30 fps)</option>
-      <option value="baja">Baja (720p, 15 fps)</option>
-      <option value="alta">Alta (1080p, 30 fps)</option>
-      <option value="max">Máxima (1080p, 60 fps)</option>
+      <option value="fluidez">Fluidez (720p, 60 fps)</option>
+      <option value="nitidez">Nitidez (1080p, 30 fps)</option>
+    </select>
+  </label>
+  <label>Audio al compartir pantalla
+    <select id="selScrAudio">
+      <option value="auto">Incluir audio de pestaña/sistema si está disponible</option>
+      <option value="sin">Solo video (no compartir audio de pantalla)</option>
     </select>
   </label>
   <label class="chk"><input type="checkbox" id="chkSnd"> Sonido al llegar un mensaje</label>
@@ -352,13 +401,15 @@ const $ = id => document.getElementById(id)
 const CHUNK = 256 * 1024, GRANDE = 100 * 1048576
 const SALAS_VOZ = ['Voz 1', 'Voz 2']
 const MAXTXT = 20000
-const CAL = { baja: [1280, 720, 15], media: [1280, 720, 30], alta: [1920, 1080, 30], max: [1920, 1080, 60] }
+const CAL = { media: [1280, 720, 30], fluidez: [1280, 720, 60], nitidez: [1920, 1080, 30] }
+const GH_COMMITS_URL = 'https://api.github.com/repos/maximolpz/NightBreachers/commits?per_page=30'
+const GH_CACHE_KEY = 'nb-gh-commits-v1'
 let cfg, room, canal = 'general', nick, salaCodigo = '', codVisible = false, acts = {}
 let estado = { general: { ts: 0, del: false } }, canales = ['general'], noLeidos = new Set()
 let historial = { general: [] }
 let peers = {}, salida = { voz: null, pantalla: null }, enviados = new Set(), remotos = {}
 let volumenes = {}, nuevos = 0, ruido = true, ac = null, sonido = true, avisos = false
-let vozCanal = null, muteado = false, ptt = false, pttOn = false, devMic = '', devOut = '', calidad = 'media'
+let vozCanal = null, muteado = false, ptt = false, pttOn = false, devMic = '', devOut = '', calidad = 'media', scrAudio = 'auto'
 let respuesta = null, ultimoDia = '', noVistos = 0, miAv = '', avatares = {}
 const rx = {}, envios = {}, avisados = new Set()
 
@@ -370,17 +421,17 @@ const idLimpio = s => String(s || '').replace(/[^\w-]/g, '').slice(0, 24)
 const hue = n => { let h = 0; for (const ch of String(n)) h = (h * 31 + ch.charCodeAt(0)) % 360; return h }
 const colorBg = n => 'hsl(' + hue(n) + ' 45% 38%)'
 
-/* ---------- Código de sala fácil de pronunciar ---------- */
+/* ---------- Código de sala sin guiones ---------- */
 function generarCodigoSala() {
   const cons = 'BDFGJKLMNPRSTVZ', voc = 'AEIOU', r = crypto.getRandomValues(new Uint8Array(7))
   const sil1 = cons[r[0] % cons.length] + voc[r[1] % voc.length]
   const sil2 = cons[r[2] % cons.length] + voc[r[3] % voc.length]
   const num = String(((r[4] << 8 | r[5]) % 900) + 100)
-  return sil1 + sil2 + '-' + num
+  return sil1 + sil2 + num
 }
-const normalizarCodigo = v => String(v || '').toUpperCase().replace(/[^A-Z0-9-]+/g, '').replace(/^-+|-+$/g, '').slice(0, 20)
+const normalizarCodigo = v => String(v || '').toUpperCase().replace(/[^A-Z0-9]+/g, '').slice(0, 20)
 function pintarCodigoSala() {
-  $('codVal').textContent = codVisible ? salaCodigo : '••••-•••'
+  $('codVal').textContent = codVisible ? salaCodigo : '•••••••'
   setIco($('bVerCod'), codVisible ? 'eyeoff' : 'eye', codVisible ? 'Ocultar código de sala' : 'Mostrar código de sala')
 }
 
@@ -420,21 +471,134 @@ const IC = {
   radio: '<circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/>',
   eye: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
   eyeoff: '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>',
-  menu: '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>'
+  menu: '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>',
+  history: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>'
 }
 const svg = n => '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[n] + '</svg>'
 function setIco(el, n, tit) { el.innerHTML = svg(n); el.title = tit; el.setAttribute('aria-label', tit) }
 function btnI(n, tit, fn) { const b = document.createElement('button'); setIco(b, n, tit); b.onclick = fn; return b }
+
+/* ---------- Historial de cambios desde GitHub API ---------- */
+function leerCacheHist() {
+  try {
+    const raw = sessionStorage.getItem(GH_CACHE_KEY)
+    if (!raw) return null
+    const parsed = JSON.parse(raw)
+    if (!Array.isArray(parsed.items)) return null
+    return parsed
+  } catch { return null }
+}
+function guardarCacheHist(items) {
+  try { sessionStorage.setItem(GH_CACHE_KEY, JSON.stringify({ ts: Date.now(), items })) } catch {}
+}
+function formatearDiaHist(iso) {
+  const d = new Date(iso)
+  if (isNaN(d.getTime())) return 'Fecha desconocida'
+  const hoy = new Date(), ayer = new Date(Date.now() - 86400000)
+  const clave = d.toDateString()
+  const base = d.toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+  const etiq = base.charAt(0).toUpperCase() + base.slice(1)
+  if (clave === hoy.toDateString()) return 'Hoy · ' + etiq
+  if (clave === ayer.toDateString()) return 'Ayer · ' + etiq
+  return etiq
+}
+function formatearHoraHist(iso) {
+  const d = new Date(iso)
+  return isNaN(d.getTime()) ? '' : d.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' })
+}
+function normalizarCommits(rawList) {
+  return (Array.isArray(rawList) ? rawList : []).map(c => {
+    const msg = String(c?.commit?.message || 'Sin mensaje').trim()
+    const lineas = msg.split(/\r?\n/)
+    const titulo = (lineas.shift() || 'Sin mensaje').trim()
+    const detalle = lineas.join('\n').trim()
+    const fecha = c?.commit?.author?.date || c?.commit?.committer?.date || ''
+    return {
+      sha: String(c?.sha || '').slice(0, 7),
+      url: typeof c?.html_url === 'string' && /^https?:\/\//i.test(c.html_url) ? c.html_url : 'https://github.com/maximolpz/NightBreachers/commits',
+      autor: String(c?.commit?.author?.name || c?.author?.login || '').trim(),
+      fecha,
+      titulo,
+      detalle
+    }
+  }).filter(x => x.titulo)
+}
+function pintarHistorial(items, avisoExtra) {
+  const cont = $('histBody')
+  cont.innerHTML = ''
+  if (avisoExtra) {
+    const p = document.createElement('p'); p.className = 'dim'; p.style.margin = '0'; p.textContent = avisoExtra
+    cont.append(p)
+  }
+  if (!items || !items.length) {
+    const p = document.createElement('p'); p.className = 'dim'; p.textContent = 'No hay cambios disponibles para mostrar.'
+    cont.append(p); return
+  }
+  const grupos = new Map()
+  for (const it of items) {
+    const k = formatearDiaHist(it.fecha)
+    if (!grupos.has(k)) grupos.set(k, [])
+    grupos.get(k).push(it)
+  }
+  for (const [dia, lista] of grupos.entries()) {
+    const sec = document.createElement('div'); sec.className = 'hist-dia'
+    const h = document.createElement('div'); h.className = 'hist-dia-tit'; h.textContent = dia
+    sec.append(h)
+    for (const it of lista) {
+      const card = document.createElement('div'); card.className = 'hist-item'
+      const top = document.createElement('div'); top.className = 'hist-top'
+      const metaLeft = document.createElement('span')
+      const hora = formatearHoraHist(it.fecha)
+      metaLeft.textContent = [hora, it.autor, it.sha ? '#' + it.sha : ''].filter(Boolean).join(' · ')
+      const link = document.createElement('a'); link.href = it.url; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = 'Ver commit'
+      top.append(metaLeft, link)
+      const tit = document.createElement('div'); tit.className = 'hist-tit'; tit.textContent = it.titulo
+      card.append(top, tit)
+      if (it.detalle) {
+        const det = document.createElement('p'); det.className = 'hist-det'; det.textContent = it.detalle
+        card.append(det)
+      }
+      sec.append(card)
+    }
+    cont.append(sec)
+  }
+}
+async function cargarHistorial(forzar) {
+  const cached = !forzar ? leerCacheHist() : null
+  if (cached && cached.items.length) {
+    pintarHistorial(cached.items, '')
+    return
+  }
+  $('histBody').innerHTML = '<p class="dim">Cargando historial desde GitHub…</p>'
+  try {
+    const res = await fetch(GH_COMMITS_URL, { headers: { Accept: 'application/vnd.github+json' } })
+    if (!res.ok) throw new Error('HTTP ' + res.status)
+    const data = await res.json()
+    const items = normalizarCommits(data)
+    guardarCacheHist(items)
+    pintarHistorial(items, '')
+  } catch {
+    const respaldo = leerCacheHist()
+    if (respaldo && respaldo.items.length) {
+      pintarHistorial(respaldo.items, 'Mostrando historial en caché (no se pudo actualizar ahora).')
+    } else {
+      $('histBody').innerHTML = '<p class="err">No se pudo cargar el historial de GitHub en este momento. Probá de nuevo más tarde.</p>'
+    }
+  }
+}
+$('bHist').onclick = () => { $('histd').showModal(); cargarHistorial(false) }
+$('bHistRefrescar').onclick = () => cargarHistorial(true)
 
 /* ---------- Ajustes guardados ---------- */
 try {
   const a = JSON.parse(localStorage.getItem('rancho-aj') || '{}')
   devMic = a.devMic || ''; devOut = a.devOut || ''; ptt = !!a.ptt; avisos = !!a.avisos; ruido = a.ruido !== false
   if (CAL[a.calidad]) calidad = a.calidad
+  if (a.scrAudio === 'sin' || a.scrAudio === 'auto') scrAudio = a.scrAudio
   sonido = localStorage.getItem('rancho-sonido') !== '0'
   miAv = avOk(localStorage.getItem('rancho-avatar'))
 } catch {}
-const guardarAj = () => { try { localStorage.setItem('rancho-aj', JSON.stringify({ devMic, devOut, ptt, avisos, calidad, ruido })) } catch {} }
+const guardarAj = () => { try { localStorage.setItem('rancho-aj', JSON.stringify({ devMic, devOut, ptt, avisos, calidad, scrAudio, ruido })) } catch {} }
 
 /* ---------- Sonido suave de mensaje nuevo ---------- */
 ;['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, () => { if (ac && ac.state === 'suspended') ac.resume() }))
@@ -900,7 +1064,10 @@ function iniciarSala() {
     delete peers[id]; quitarRemoto(id)
     ;[...enviados].filter(k => k.endsWith(id)).forEach(k => enviados.delete(k))
     Object.keys(rx).filter(k => k.startsWith(id)).forEach(k => { const r = rx[k]; delete rx[k]; r.cancel = true; if (r.w) r.w.abort().catch(() => {}); if (r.ui) r.ui.fin() })
-    Object.values(envios).forEach(e => e.dest && e.dest.delete(id))
+    Object.values(envios).forEach(e => {
+      if (e.dest) e.dest.delete(id)
+      if (e.marcarCorte) e.marcarCorte()
+    })
     pintarPeers(); pintarVoz()
   })
   onPerfil((p, id) => {
@@ -975,14 +1142,39 @@ function entrar(c) {
   bajar()
 }
 
-/* ---------- Transferencias ---------- */
-function xfer(titulo, cancelar) {
+/* ---------- Transferencias (pausar, reanudar, reintentar, cancelar) ---------- */
+function xfer(titulo, cancelar, opts) {
   const d = document.createElement('div'); d.className = 'xf'
   const s = document.createElement('span'), b = document.createElement('div'), i = document.createElement('i'), x = document.createElement('button')
   b.className = 'bar'; b.append(i); x.textContent = 'Cancelar'; x.onclick = cancelar
-  d.append(s, b, x); $('xfers').append(d); $('xfers').style.display = 'block'
-  const o = { t: titulo, set(p) { i.style.width = Math.round(p * 100) + '%'; s.textContent = o.t + ' ' + Math.round(p * 100) + '%' },
-    fin() { d.remove(); if (!$('xfers').children.length) $('xfers').style.display = 'none' } }
+  let bPausa = null, bReint = null, pct = 0
+  if (opts && opts.onTogglePausa) {
+    bPausa = document.createElement('button'); bPausa.type = 'button'; bPausa.textContent = 'Pausar'
+    bPausa.onclick = opts.onTogglePausa
+  }
+  if (opts && opts.onReintentar) {
+    bReint = document.createElement('button'); bReint.type = 'button'; bReint.textContent = 'Reintentar'; bReint.hidden = true
+    bReint.onclick = opts.onReintentar
+  }
+  d.append(s, b)
+  if (bPausa) d.append(bPausa)
+  if (bReint) d.append(bReint)
+  d.append(x)
+  $('xfers').append(d); $('xfers').style.display = 'block'
+  const o = {
+    t: titulo,
+    set(p) {
+      pct = Math.max(0, Math.min(1, p))
+      i.style.width = Math.round(pct * 100) + '%'
+      s.textContent = o.t + ' ' + Math.round(pct * 100) + '%'
+    },
+    estado(txt, pausado, mostrarReint) {
+      s.textContent = txt + (pct > 0 ? ' ' + Math.round(pct * 100) + '%' : '')
+      if (bPausa) bPausa.textContent = pausado ? 'Reanudar' : 'Pausar'
+      if (bReint) bReint.hidden = !mostrarReint
+    },
+    fin() { d.remove(); if (!$('xfers').children.length) $('xfers').style.display = 'none' }
+  }
   s.textContent = titulo
   return o
 }
@@ -1004,6 +1196,40 @@ function ofertaCard(id, m) {
     acts.sendCtl({ t: 'ok', fid: m.fid }, id); card.closest('.m').remove()
   }), btn('Rechazar', 'Rechazar archivo', () => { acts.sendCtl({ t: 'no', fid: m.fid }, id); card.closest('.m').remove() }))
   add('sys', '', card)
+}
+
+/* ---------- Vista previa antes de enviar archivo ---------- */
+let archivoPendiente = null, prevUrl = ''
+function limpiarVistaPrevia() {
+  if (prevUrl) { try { URL.revokeObjectURL(prevUrl) } catch {} prevUrl = '' }
+  archivoPendiente = null
+  $('prevBox').innerHTML = ''
+  $('prevMeta').textContent = ''
+}
+function abrirVistaPrevia(f) {
+  if (!f) return
+  limpiarVistaPrevia()
+  archivoPendiente = { file: f, canal }
+  const nombre = nombreOk(f.name || 'imagen.png'), mime = mimeOk(f.type)
+  if (IMG.test(mime)) {
+    prevUrl = URL.createObjectURL(f)
+    const im = document.createElement('img'); im.src = prevUrl; im.alt = nombre; $('prevBox').append(im)
+  } else if (VID.test(mime)) {
+    prevUrl = URL.createObjectURL(f)
+    const v = document.createElement('video'); v.src = prevUrl; v.controls = true; v.preload = 'metadata'; $('prevBox').append(v)
+  } else {
+    const p = document.createElement('div'); p.className = 'dim'; p.textContent = 'Archivo listo para enviar: ' + nombre; $('prevBox').append(p)
+  }
+  $('prevMeta').textContent = 'Destino: #' + canal + ' · ' + nombre + ' (' + fmt(f.size) + ')'
+  $('prevd').showModal()
+}
+$('bPrevCancelar').onclick = () => { $('prevd').close(); limpiarVistaPrevia() }
+$('prevd').addEventListener('cancel', () => limpiarVistaPrevia())
+$('bPrevEnviar').onclick = () => {
+  const pend = archivoPendiente
+  $('prevd').close()
+  limpiarVistaPrevia()
+  if (pend && pend.file) enviarArchivo(pend.file, pend.canal)
 }
 
 /* ---------- Chat y envío de archivos ---------- */
@@ -1029,15 +1255,55 @@ const crece = () => {
 }
 $('txt').addEventListener('input', crece)
 
-async function enviarArchivo(f) {
+async function enviarArchivo(f, cDestino) {
   if (!f) return
-  const c = canal, nombre = nombreOk(f.name || 'imagen.png'), mime = mimeOk(f.type), grande = f.size > GRANDE
+  const c = cDestino || canal, nombre = nombreOk(f.name || 'imagen.png'), mime = mimeOk(f.type), grande = f.size > GRANDE
   const rec = { k: 'f', c, id: nuevoId(), ts: Date.now(), who: nick, me: true, nombre, size: f.size, mime, blob: f }
   guardarMem(rec); pintarMsg(rec)
   const total = Math.max(1, Math.ceil(f.size / CHUNK)), fid = nuevoId(), meta = { fid, total, nombre, size: f.size, mime, c }
-  const e = envios[fid] = { dest: grande ? new Set() : null, cancelado: false, no: 0, nombre }
-  const ui = xfer((grande ? 'Esperando que acepten ' : 'Enviando ') + nombre, () => { e.cancelado = true; acts.sendCtl({ t: 'cancel', fid }) })
-  e.titulo = t => { ui.t = t }
+  const e = envios[fid] = {
+    dest: grande ? new Set() : null,
+    cancelado: false,
+    pausado: false,
+    reintentar: false,
+    cortado: false,
+    no: 0,
+    nombre,
+    ui: null,
+    marcarCorte: null
+  }
+  const esperarReanudacion = async () => {
+    while (!e.cancelado && (e.pausado || e.cortado)) {
+      await new Promise(r => setTimeout(r, 200))
+    }
+  }
+  e.ui = xfer(
+    (grande ? 'Esperando que acepten ' : 'Enviando ') + nombre,
+    () => { e.cancelado = true; e.pausado = false; e.cortado = false; acts.sendCtl({ t: 'cancel', fid }) },
+    {
+      onTogglePausa: () => {
+        if (e.cancelado) return
+        e.pausado = !e.pausado
+        e.ui.estado((e.pausado ? 'Pausado: ' : 'Enviando ') + nombre, e.pausado, e.cortado)
+      },
+      onReintentar: () => {
+        if (e.cancelado) return
+        e.cortado = false
+        e.pausado = false
+        e.reintentar = true
+        e.ui.estado('Reintentando ' + nombre, false, false)
+      }
+    }
+  )
+  e.marcarCorte = () => {
+    if (e.cancelado || grande) return
+    const hayPares = Object.keys(room && room.getPeers ? room.getPeers() : {}).length > 0
+    if (!hayPares) {
+      e.cortado = true
+      e.ui.estado('Conexión cortada: ' + nombre, e.pausado, true)
+    }
+  }
+  e.titulo = t => { e.ui.t = t }
   try {
     if (grande) {
       acts.sendCtl({ t: 'oferta', ...meta })
@@ -1045,23 +1311,37 @@ async function enviarArchivo(f) {
       while (!e.cancelado && !e.dest.size && Date.now() - t0 < 300000) await new Promise(r => setTimeout(r, 300))
       if (e.cancelado || !e.dest.size) return
     }
-    for (let i = 0; i < total && !e.cancelado; i++) {
+    for (let i = 0; i < total && !e.cancelado;) {
+      await esperarReanudacion()
+      if (e.cancelado) break
       const dest = e.dest ? [...e.dest] : null
       if (dest && !dest.length) break
-      await acts.sendFile(await f.slice(i * CHUNK, (i + 1) * CHUNK).arrayBuffer(), dest, meta)
-      ui.set((i + 1) / total)
+      try {
+        await acts.sendFile(await f.slice(i * CHUNK, (i + 1) * CHUNK).arrayBuffer(), dest, meta)
+        e.cortado = false
+        e.ui.estado('Enviando ' + nombre, false, false)
+        e.ui.set((i + 1) / total)
+        i++
+      } catch {
+        e.cortado = true
+        e.ui.estado('Error de envío: ' + nombre, e.pausado, true)
+        while (!e.cancelado && e.cortado && !e.reintentar) {
+          await new Promise(r => setTimeout(r, 200))
+        }
+        e.reintentar = false
+      }
     }
-  } finally { ui.fin(); delete envios[fid] }
+  } finally { e.ui.fin(); delete envios[fid] }
 }
 $('bFile').onclick = () => $('file').click()
-$('file').onchange = e => { enviarArchivo(e.target.files[0]); e.target.value = '' }
+$('file').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) abrirVistaPrevia(f) }
 document.addEventListener('paste', e => {
   const it = [...(e.clipboardData?.items || [])].find(i => i.kind === 'file')
-  if (it) { e.preventDefault(); enviarArchivo(it.getAsFile()) }
+  if (it) { e.preventDefault(); const f = it.getAsFile(); if (f) abrirVistaPrevia(f) }
 })
 document.addEventListener('dragover', e => { e.preventDefault(); document.body.classList.add('drag') })
 document.addEventListener('dragleave', e => { if (!e.relatedTarget) document.body.classList.remove('drag') })
-document.addEventListener('drop', e => { e.preventDefault(); document.body.classList.remove('drag'); [...e.dataTransfer.files].forEach(enviarArchivo) })
+document.addEventListener('drop', e => { e.preventDefault(); document.body.classList.remove('drag'); const f = e.dataTransfer.files[0]; if (f) abrirVistaPrevia(f) })
 
 /* ---------- Voz y pantalla ---------- */
 const restricciones = () => ({ echoCancellation: true, noiseSuppression: ruido, autoGainControl: true })
@@ -1089,7 +1369,20 @@ function uiMedia() {
   $('bPtt').hidden = !(ptt && salida.voz)
   $('vbox').hidden = !vozCanal; $('vsala').textContent = vozCanal || ''
   setIco($('bScr'), 'monitor', salida.pantalla ? 'Dejar de compartir pantalla' : 'Compartir pantalla'); $('bScr').classList.toggle('on', !!salida.pantalla)
+  $('scrCalVivo').hidden = !salida.pantalla
+  if (salida.pantalla) $('scrCalVivo').value = calidad
 }
+async function aplicarCalidadPantalla(nuevaCal) {
+  calidad = nuevaCal; guardarAj()
+  $('selCal').value = calidad; $('scrCalVivo').value = calidad
+  const vt = salida.pantalla && salida.pantalla.getVideoTracks()[0]
+  if (!vt) return
+  const [w, h, f] = CAL[calidad]
+  vt.contentHint = calidad === 'fluidez' ? 'motion' : calidad === 'nitidez' ? 'detail' : ''
+  try { await vt.applyConstraints({ width: { ideal: w }, height: { ideal: h }, frameRate: { ideal: f } }) }
+  catch { sys('No se pudo cambiar la calidad en vivo en este navegador.') }
+}
+$('scrCalVivo').onchange = () => aplicarCalidadPantalla($('scrCalVivo').value)
 async function iniciarMic() {
   const a = restricciones()
   try { salida.voz = await navigator.mediaDevices.getUserMedia({ audio: devMic ? { ...a, deviceId: { exact: devMic } } : a }) }
@@ -1156,11 +1449,16 @@ $('bScr').onclick = async () => {
   if (!vozCanal) return sys('Entrá primero a un canal de voz para compartir pantalla.')
   const [w, h, f] = CAL[calidad]
   try {
-    salida.pantalla = await navigator.mediaDevices.getDisplayMedia({ video: { width: { ideal: w }, height: { ideal: h }, frameRate: { ideal: f } }, audio: true })
+    salida.pantalla = await navigator.mediaDevices.getDisplayMedia({
+      video: { width: { ideal: w }, height: { ideal: h }, frameRate: { ideal: f } },
+      audio: scrAudio !== 'sin'
+    })
     const vt = salida.pantalla.getVideoTracks()[0]
-    vt.onended = () => detener('pantalla'); if (calidad === 'max') vt.contentHint = 'motion'
+    vt.onended = () => detener('pantalla')
+    if (calidad === 'fluidez') vt.contentHint = 'motion'
+    else if (calidad === 'nitidez') vt.contentHint = 'detail'
     sincronizar(); uiMedia()
-  } catch { salida.pantalla = null }
+  } catch { salida.pantalla = null; uiMedia() }
 }
 
 /* ---------- Sonido, avisos, ajustes y perfil ---------- */
@@ -1189,13 +1487,14 @@ $('ajus').onclick = async () => {
   try { const ds = await navigator.mediaDevices.enumerateDevices()
     llenar($('selMic'), ds.filter(d => d.kind === 'audioinput'), devMic); llenar($('selOut'), ds.filter(d => d.kind === 'audiooutput'), devOut) } catch {}
   $('selOut').disabled = !('setSinkId' in HTMLMediaElement.prototype)
-  $('selCal').value = calidad; $('chkPtt').checked = ptt
+  $('selCal').value = calidad; $('selScrAudio').value = scrAudio; $('chkPtt').checked = ptt
   $('chkSnd').checked = sonido; $('chkAvi').checked = avisos; $('chkRuido').checked = ruido
   $('cfgd').showModal()
 }
 $('selMic').onchange = async () => { devMic = $('selMic').value; guardarAj(); if (salida.voz) { detener('voz'); try { await iniciarMic() } catch { sys('No se pudo usar ese micrófono.') } } }
 $('selOut').onchange = () => { devOut = $('selOut').value; guardarAj(); Object.values(remotos).forEach(r => Object.values(r).forEach(el => el.setSinkId && el.setSinkId(devOut).catch(() => {}))) }
-$('selCal').onchange = () => { calidad = $('selCal').value; guardarAj() }
+$('selCal').onchange = () => aplicarCalidadPantalla($('selCal').value)
+$('selScrAudio').onchange = () => { scrAudio = $('selScrAudio').value; guardarAj() }
 $('chkPtt').onchange = () => { ptt = $('chkPtt').checked; pttOn = false; guardarAj(); aplicarMic(); uiMedia() }
 async function subirFoto(file) {
   if (!file) return
@@ -1378,6 +1677,7 @@ if (!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia)) $('bScr
 /* ---------- Iconos iniciales ---------- */
 setIco($('verClave'), 'eye', 'Mostrar clave')
 setIco($('bVerCod'), 'eye', 'Mostrar código de sala')
+setIco($('bHist'), 'history', 'Historial de cambios')
 setIco($('bMenu'), 'menu', 'Menú')
 setIco($('mColgar'), 'colgar', 'Salir del canal de voz')
 crece()
